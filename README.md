@@ -1,3 +1,225 @@
 # ocpp201types
 
-OCPP 2.0.1 datatypes for Go.
+[![CI](https://github.com/aasanchez/ocpp201types/actions/workflows/ci.yml/badge.svg)](https://github.com/aasanchez/ocpp201types/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/aasanchez/ocpp201types.svg)](https://pkg.go.dev/github.com/aasanchez/ocpp201types)
+[![Go Report Card](https://goreportcard.com/badge/github.com/aasanchez/ocpp201types)](https://goreportcard.com/report/github.com/aasanchez/ocpp201types)
+[![codecov](https://codecov.io/gh/aasanchez/ocpp201types/branch/main/graph/badge.svg)](https://codecov.io/gh/aasanchez/ocpp201types)
+[![Go version](https://img.shields.io/github/go-mod/go-version/aasanchez/ocpp201types?logo=go)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Strictly validated Go types for the datatypes and enumerations of the **Open
+Charge Point Protocol (OCPP) 2.0.1** specification, Edition 4, Part 2, with
+the errata sheet 2026-09. The types teach the spec: each one carries the
+name, the rules and the section of the spec in its godoc.
+
+> **Status:** in development. The module has no types yet and no release.
+> The plan adds them in small pull requests; v1.0.0 is the first release.
+
+## Overview
+
+`ocpp201types` will hold the datatypes of OCPP 2.0.1 Part 2 and their rules,
+such as `IdTokenType`, `ChargingProfileType` and `MeterValueType`, every
+enumeration, such as `ConnectorStatusEnumType`, and the primitive datatypes,
+such as `string[n]`, `identifierString`, `integer`, `decimal` and
+`dateTime`. It holds nothing else.
+
+Each library of this project follows one part of the spec. A rule belongs
+only to the library of the part that states it:
+
+| Library | Part of the spec |
+|---|---|
+| [`ocpp201types`](https://github.com/aasanchez/ocpp201types) | OCPP 2.0.1 Part 2: datatypes, enumerations and primitive datatypes |
+| OCPP 2.0.1 message library (not yet started) | OCPP 2.0.1 Part 2: messages and the rules of their fields |
+| OCPP-J 2.0.1 library (not yet started) | OCPP 2.0.1 Part 4: JSON encoding, schemas and `CALLERROR` |
+| [`ocpp16types`](https://github.com/aasanchez/ocpp16types), [`ocpp16messages`](https://github.com/aasanchez/ocpp16messages), [`ocpp16j`](https://github.com/aasanchez/ocpp16j) | OCPP 1.6 |
+
+The spec source is the repository
+[`aasanchez/ocpp.md`](https://github.com/aasanchez/ocpp.md): `OCPP201.md`
+and the PDFs and JSON schemas in `spec.d/2.0.1/`. Where this library and the
+spec disagree, the spec wins: open an issue.
+
+The package has **zero external dependencies**: it uses only the Go standard
+library.
+
+## Requirements
+
+- Go **1.26** or later (the minimum in `go.mod`; CI also tests the latest
+  Go release).
+
+## Installation
+
+```bash
+go get github.com/aasanchez/ocpp201types
+```
+
+## Versioning
+
+The exported API follows [Semantic Versioning](https://semver.org/). v1.0.0
+will be the first stable release. The module path has no major-version
+suffix: it stays `github.com/aasanchez/ocpp201types`.
+
+## Usage
+
+The examples will import the package with the `types` alias:
+
+```go
+import types "github.com/aasanchez/ocpp201types"
+```
+
+This section gets one example for each kind of type as the types arrive.
+
+## Design Principles
+
+The design is the one of `ocpp16types` v1.0.1:
+
+- **Spec first.** Every rule cites its section of OCPP 2.0.1 Edition 4,
+  Part 2. A rule that the spec text only implies is not checked.
+- **One constructor per class.** `New<Class>(<Class>Fields)` takes validated
+  values and returns an immutable value.
+- **One pattern per kind of type.** Every enumeration has typed constants,
+  `IsValid`, `String` and `Parse<Type>`. Every string length that the spec
+  uses has its own named type.
+- **Report, do not decide.** A constructor returns a `*ValidationError` that
+  wraps `ErrEmptyValue` or `ErrInvalidValue`. The package never panics, logs
+  or exits.
+- **`customData` on every class.** Part 2 leaves it out of the field tables,
+  but the JSON schemas allow it on every type (Part 2, block P, chapter 1),
+  so every class has an optional `CustomData` field.
+- **Minimal API.** The package exports only what the spec needs.
+
+## Spec Coverage
+
+None yet. This section lists the datatypes, enumerations and primitive
+datatypes as they arrive.
+
+## Development
+
+### Commands
+
+The `Makefile` is the same in `ocpp16types`, `ocpp16messages`, `ocpp16j`
+and `ocpp201types`.
+[AGENTS.md](AGENTS.md) lists the tools that each target needs.
+
+```bash
+make test           # Unit tests with coverage, in reports/coverage.out
+make test-coverage  # HTML coverage report, in reports/coverage.html
+make test-example   # Example tests (the godoc examples)
+make test-race      # All tests with the race detector
+make test-fuzz      # Each fuzzer in ./tests_fuzz for FUZZTIME (default 5s)
+make test-bench     # Benchmarks in ./tests_benchmark, in reports/bench.txt
+make test-all       # lint, test, test-example, test-fuzz, test-bench, test-race
+make lint           # golangci-lint and go vet, also with GOARCH=386
+make lint-md        # markdownlint on every Markdown file
+make format         # gci, gofumpt, golines and gofmt
+make api-diff       # Exported API changes compared with origin/main
+make release-check  # Exported API changes since the latest release
+make pkgsite        # Local documentation server on port 8080
+```
+
+### Test suites
+
+`go test ./...` runs the unit tests and the example tests. The opt-in
+suites need a build tag, so a plain `go test ./...` leaves them out:
+
+- Fuzz tests: `./tests_fuzz`, build tag `fuzz` (`make test-fuzz`).
+- Benchmarks: `./tests_benchmark`, build tag `bench` (`make test-bench`).
+- Race: `make test-race` runs every test with the race detector. The package
+  has no race suite of its own, because its values are immutable.
+
+CI runs the race detector on every pull request and compiles the fuzz and
+benchmark suites. The Weekly workflow runs all of them.
+
+### CI
+
+GitHub Actions runs these workflows. They are the same as in `ocpp16types`,
+except for the module name.
+
+| Workflow | When it runs |
+|---|---|
+| CI | Every pull request to `main` and every push to `main` |
+| Dependency Review | Every pull request |
+| Weekly Security (`govulncheck`, `go mod verify`) | Every pull request, every push to `main`, Sundays 06:00 UTC |
+| Weekly (tests on Linux, macOS and Windows; race, fuzz and benchmarks) | Every push to `main`, Sundays 06:00 UTC, on demand |
+| Go Report Card | Every tag |
+| Release | Every pushed `v*` tag |
+
+The CI workflow has these jobs:
+
+1. Module hygiene: `go mod verify`, and `go mod tidy` must change nothing.
+2. Test, with two Go versions: `oldstable` (the `go.mod` minimum) and
+   `stable`. Unit and example tests with coverage; Codecov upload on
+   `stable`. Codecov requires 100% coverage of the project and of each
+   patch.
+3. Race detector (`make test-race`).
+4. `golangci-lint` v2.15.0 with the build tags of the opt-in suites. It runs
+   staticcheck.
+5. `go vet` with the build tags of the opt-in suites, then again with
+   `GOARCH=386`, so the code also compiles where `int` has 32 bits.
+6. Docs smoke: the example tests and markdownlint.
+7. API diff: compares the exported API with the base commit, using
+   `apidiff`. An incompatible change fails the job unless a commit declares
+   it breaking (`type!:` or a `BREAKING CHANGE:` footer).
+8. Required checks: passes only when every job above passes.
+
+A new push to a pull request cancels the runs that are still in progress for
+the older commit. Runs on `main` are never cancelled. Every action is pinned
+to a commit SHA, and golangci-lint and apidiff are pinned to fixed versions.
+
+### Project Structure
+
+```text
+ocpp201types/
+├── *.go                  # One file per type (source + _test.go)
+├── doc.go                # Package-level godoc
+├── enum.go               # Shared Parse<Type> logic for enumerations
+├── errors.go             # ValidationError and sentinel errors
+├── tests_fuzz/           # Fuzz tests (build tag: fuzz)
+├── tests_benchmark/      # Benchmark tests
+├── .github/workflows/    # CI configuration
+├── scripts/              # CI helper scripts
+├── Makefile              # Build, test, lint, format targets
+├── golangci.yml          # Linter configuration
+├── codecov.yml           # Coverage thresholds
+├── CHANGELOG.md          # Changes in each release
+├── CONTRIBUTING.md       # Contribution guidelines
+├── CLA.md                # Contributor License Agreement
+└── LICENSE               # MIT
+```
+
+### Editor support (VS Code)
+
+For local development, `.vscode/settings.json` configures `gopls` to include
+`-tags=fuzz,race,bench`, so the editor indexes the `./tests_fuzz` and
+`./tests_benchmark` test packages.
+
+## Documentation
+
+The godoc is the main documentation. Read it on
+[pkg.go.dev](https://pkg.go.dev/github.com/aasanchez/ocpp201types), or run a
+local pkgsite server with `make pkgsite` and open
+`http://localhost:8080/github.com/aasanchez/ocpp201types`.
+
+## Security
+
+Report a vulnerability in private, with [GitHub private vulnerability
+reporting](https://github.com/aasanchez/ocpp201types/security). Do not open a
+public issue for it.
+
+The package checks every value when it is built, and its values are
+immutable. It never panics, logs or exits: a constructor reports each rule
+that the input breaks as an error, and your application decides what to do.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+[AGENTS.md](AGENTS.md) lists the tools, the commands and the rules of the
+project, for people and coding agents.
+
+## Changelog
+
+[CHANGELOG.md](CHANGELOG.md) lists the changes in each release, with the
+breaking changes and how to upgrade.
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Alexis Sanchez.
