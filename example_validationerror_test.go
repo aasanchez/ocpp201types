@@ -34,9 +34,9 @@ func ExampleValidationError() {
 // the rejected value in bytes, never the value itself, so that an idToken
 // does not reach the logs.
 func ExampleValidationError_Error() {
-	const idToken = "04A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5D6E7F8" // 38 characters
+	const tooLong = "RFID-TAG-00000000000000000000000000001" // 38 characters
 
-	_, err := types.NewIdentifierString36(idToken)
+	_, err := types.NewIdentifierString36(tooLong)
 
 	fmt.Println(err)
 	// Output:

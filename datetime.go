@@ -1,6 +1,7 @@
 package ocpp201types
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -146,9 +147,12 @@ type DateTime struct {
 //     year of four digits. This is a package limit: the error has no spec
 //     section.
 //
-// NewDateTime checks the shape, the offset, the fraction and the range of
-// every field before the two package limits. So a value with a field out
-// of range, such as "2024-02-30T23:59:60Z", always gets the range error.
+// NewDateTime checks the shape first: a value without the shape gets only
+// that error. It then checks the offset, the fraction and the range of the
+// fields, and reports every one of them that fails, joined (see
+// [ValidationErrors]). The range is checked only when the offset is valid.
+// The two package limits come last, so a value with a field out of range,
+// such as "2024-02-30T23:59:60Z", always gets the range error.
 func NewDateTime(value string) (DateTime, error) {
 	if value == "" {
 		return DateTime{}, emptyValue(
@@ -159,24 +163,22 @@ func NewDateTime(value string) (DateTime, error) {
 		)
 	}
 
-	parts, err := splitDateTime(value)
-	if err != nil {
-		return DateTime{}, err
-	}
-
-	// time.Parse checks the range of every field first, so that a value
-	// with a field out of range, such as "2024-02-30T23:59:60Z", gets the
-	// range error, not a package limit. time.Parse rejects second 60, so
-	// the check reads a leap second as second 59.
-	timestamp, parseErr := time.Parse(time.RFC3339Nano, parts.normalized)
-	if parseErr != nil {
+	if !hasDateTimeShape(value) {
 		return DateTime{}, invalidValue(
 			"",
 			dateTimeType,
 			value,
-			dateTimeRule+" [a date or time field is out of range]",
+			dateTimeRule+" [the shape must be "+
+				"YYYY-MM-DDThh:mm:ss[.fraction] then Z or +hh:mm or -hh:mm]",
 			dateTimeSection,
 		)
+	}
+
+	parts := splitDateTime(value)
+
+	timestamp, err := checkDateTimeRules(value, parts)
+	if err != nil {
+		return DateTime{}, err
 	}
 
 	err = checkPackageLimits(value, parts, timestamp.UTC())
@@ -255,30 +257,66 @@ type dateTimeParts struct {
 	normalized string
 	// leapSecond reports whether the input has second 60.
 	leapSecond bool
+	// fraction is the fraction of a second of the input with its dot, or
+	// "" when the input has none.
+	fraction string
 }
 
-// splitDateTime checks the exact RFC 3339 shape of input, which [time.Parse]
-// does not do (it accepts a one-digit hour and a comma before the
-// fraction). It checks the offset range and the number of fraction digits
-// (section 3.1), and it prepares the input for time.Parse. time.Parse checks
-// the range of the date and time fields.
-func splitDateTime(input string) (dateTimeParts, error) {
-	if !hasDateTimeShape(input) {
-		return dateTimeParts{}, invalidValue(
+// checkDateTimeRules checks the rules of section 3.1 on a value with the
+// RFC 3339 shape: the offset range, the number of fraction digits and the
+// range of the date and time fields. It reports every rule that fails,
+// joined. time.Parse checks the range of the fields, so it reads the value
+// with the fraction cut to 3 digits; it runs only when the offset is valid,
+// because time.Parse also rejects an invalid offset.
+func checkDateTimeRules(
+	input string,
+	parts dateTimeParts,
+) (time.Time, error) {
+	offsetErr := validateOffset(input)
+
+	errs := []error{offsetErr}
+
+	if len(parts.fraction) > len(string(fractionSeparator))+maxFractionDigits {
+		errs = append(errs, invalidValue(
 			"",
 			dateTimeType,
 			input,
-			dateTimeRule+" [the shape must be "+
-				"YYYY-MM-DDThh:mm:ss[.fraction] then Z or +hh:mm or -hh:mm]",
+			fractionRule,
 			dateTimeSection,
-		)
+		))
 	}
 
-	err := validateOffset(input)
-	if err != nil {
-		return dateTimeParts{}, err
+	var timestamp time.Time
+
+	if offsetErr == nil {
+		var parseErr error
+
+		// time.Parse checks the range of every field first, so that a
+		// value with a field out of range, such as
+		// "2024-02-30T23:59:60Z", gets the range error, not a package
+		// limit. time.Parse rejects second 60, so the check reads a leap
+		// second as second 59.
+		timestamp, parseErr = time.Parse(time.RFC3339Nano, parts.normalized)
+		if parseErr != nil {
+			errs = append(errs, invalidValue(
+				"",
+				dateTimeType,
+				input,
+				dateTimeRule+" [a date or time field is out of range]",
+				dateTimeSection,
+			))
+		}
 	}
 
+	return timestamp, errors.Join(errs...)
+}
+
+// splitDateTime prepares input, which has the RFC 3339 shape (see
+// hasDateTimeShape), for time.Parse: it writes the letters T and Z in upper
+// case, a leap second as second 59 and at most 3 fraction digits.
+// time.Parse accepts a one-digit hour and a comma before the fraction, so
+// NewDateTime checks the shape first.
+func splitDateTime(input string) dateTimeParts {
 	var parts dateTimeParts
 
 	// RFC 3339 section 5.6 allows a lower case "t" and "z". time.Parse
@@ -293,25 +331,18 @@ func splitDateTime(input string) (dateTimeParts, error) {
 	}
 
 	zone := rest[strings.IndexAny(rest, "Zz+-"):]
-	fraction := strings.TrimSuffix(rest, zone)
+	parts.fraction = strings.TrimSuffix(rest, zone)
 
 	if zone == utcDesignatorLower {
 		zone = utcDesignator
 	}
 
-	if len(fraction) > len(string(fractionSeparator))+maxFractionDigits {
-		return dateTimeParts{}, invalidValue(
-			"",
-			dateTimeType,
-			input,
-			fractionRule,
-			dateTimeSection,
-		)
-	}
+	parts.normalized = head + parts.fraction[:min(
+		len(parts.fraction),
+		len(string(fractionSeparator))+maxFractionDigits,
+	)] + zone
 
-	parts.normalized = head + fraction + zone
-
-	return parts, nil
+	return parts
 }
 
 // hasDateTimeShape reports whether input has the RFC 3339 date-time shape

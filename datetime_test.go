@@ -350,7 +350,7 @@ func TestNewDateTime_LeapSecond(t *testing.T) {
 
 // TestNewDateTime_RangeBeforePackageLimit checks that a value with a field
 // out of range gets the range error of section 3.1, not a package limit,
-// even when it also has second 60 or a fraction finer than a nanosecond.
+// even when it also has second 60.
 func TestNewDateTime_RangeBeforePackageLimit(t *testing.T) {
 	t.Parallel()
 
@@ -358,8 +358,6 @@ func TestNewDateTime_RangeBeforePackageLimit(t *testing.T) {
 		"2024-99-99T99:99:60Z",
 		"2024-02-30T23:59:60Z",
 		"2024-13-01T23:59:60Z",
-		"2024-99-99T99:99:00.1234567891Z",
-		"2024-02-30T10:30:00.1234567891Z",
 		// Second 60 is a leap second only at 23:59 UTC (RFC 3339 5.7).
 		"2016-12-31T10:30:60Z",
 		"2016-12-31T23:59:60+01:00",
@@ -375,6 +373,52 @@ func TestNewDateTime_RangeBeforePackageLimit(t *testing.T) {
 			requireInvalidDateTime(t, err)
 			checkRangeRule(t, ValidationErrors(err)[firstIndex])
 		})
+	}
+}
+
+// TestNewDateTime_ReportsEveryRule checks that NewDateTime reports every
+// rule of section 3.1 that a value with the RFC 3339 shape breaks, joined.
+// The range is checked only when the offset is valid.
+func TestNewDateTime_ReportsEveryRule(t *testing.T) {
+	t.Parallel()
+
+	offsetRule := dateTimeRule + " [the time zone offset must be -23:59 to " +
+		"+23:59]"
+	rangeRule := dateTimeRule + " [a date or time field is out of range]"
+
+	tests := map[string][]string{
+		"2024-01-15T10:30:00.1234+24:00":  {offsetRule, fractionRule},
+		"2024-02-30T10:30:00.1234Z":       {fractionRule, rangeRule},
+		"2024-02-30T10:30:00+24:00":       {offsetRule},
+		"2024-02-30T10:30:00.1234567891Z": {fractionRule, rangeRule},
+	}
+
+	for input, rules := range tests {
+		t.Run(input, func(t *testing.T) {
+			t.Parallel()
+
+			_, err := NewDateTime(input)
+
+			requireRules(t, err, rules)
+		})
+	}
+}
+
+// requireRules fails the test unless err holds one *ValidationError for
+// each rule of rules, in order.
+func requireRules(t *testing.T, err error, rules []string) {
+	t.Helper()
+
+	found := ValidationErrors(err)
+	if len(found) != len(rules) {
+		t.Fatalf("%d errors, want %d: %v", len(found), len(rules), err)
+	}
+
+	for index, rule := range rules {
+		if found[index].Rule != rule {
+			t.Errorf("error %d: Rule = %q, want %q",
+				index, found[index].Rule, rule)
+		}
 	}
 }
 

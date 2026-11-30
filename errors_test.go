@@ -158,7 +158,7 @@ func validationErrorCases() []validationErrorCase {
 			err: ValidationError{
 				Field:   "idToken",
 				Type:    testIdType,
-				Value:   "04A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5D6E7F8",
+				Value:   "RFID-TAG-00000000000000000000000000001",
 				Rule:    lengthRule(testIdType, identifierString36Max),
 				Section: primitiveSection,
 				Err:     ErrInvalidValue,
