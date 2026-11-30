@@ -12,8 +12,9 @@ Charge Point Protocol (OCPP) 2.0.1** specification, Edition 4, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has no types yet and no release.
-> The plan adds them in small pull requests; v1.0.0 is the first release.
+> **Status:** in development. The module has the primitive datatypes and no
+> release yet. The plan adds the datatypes and enumerations in small pull
+> requests; v1.0.0 is the first release.
 
 ## Overview
 
@@ -60,13 +61,58 @@ suffix: it stays `github.com/aasanchez/ocpp201types`.
 
 ## Usage
 
-The examples will import the package with the `types` alias:
+The examples import the package with the `types` alias:
 
 ```go
 import types "github.com/aasanchez/ocpp201types"
 ```
 
-This section gets one example for each kind of type as the types arrive.
+### Primitive datatypes
+
+Each constructor checks the rules of Part 2, Generic, section 2.1.4, and
+returns the value or an error:
+
+```go
+idToken, err := types.NewIdentifierString36("04A1B2C3")
+if err != nil {
+    return err
+}
+
+timestamp, err := types.NewDateTime("2024-01-15T10:30:00.123Z")
+if err != nil {
+    return err
+}
+```
+
+An identifierString is case-insensitive. Compare two values with `Equal`,
+not `==`:
+
+```go
+upper, _ := types.NewIdentifierString36("04A1B2C3")
+lower, _ := types.NewIdentifierString36("04a1b2c3")
+upper.Equal(lower) // true
+```
+
+### Errors
+
+Every validation failure is a `*ValidationError`. It wraps `ErrEmptyValue`
+or `ErrInvalidValue`, and holds the OCPP type, the rejected value, the rule
+in the words of the spec and the section:
+
+```go
+_, err := types.NewDateTime("2024-01-15T10:30:00.1234Z")
+if validationErr, ok := errors.AsType[*types.ValidationError](err); ok {
+    fmt.Println(validationErr.Rule)
+    // The number of decimal places SHALL NOT exceed the maximum of 3.
+    fmt.Println(validationErr.Section)
+    // Generic 3.1
+}
+```
+
+A constructor that checks several rules joins one `*ValidationError` for
+each rule that fails. `types.ValidationErrors(err)` returns all of them. The
+error text gives the length of the rejected value, never the value, so an
+idToken does not reach the logs.
 
 ## Design Principles
 
@@ -89,8 +135,25 @@ The design is the one of `ocpp16types` v1.0.1:
 
 ## Spec Coverage
 
-None yet. This section lists the datatypes, enumerations and primitive
-datatypes as they arrive.
+### Primitive datatypes (Generic, section 2.1.4)
+
+| Spec type | Go type | Rules checked |
+|---|---|---|
+| `string[0..n]` | `String8`, `String16`, `String20`, `String25`, `String32`, `String50`, `String128`, `String255`, `String500`, `String512`, `String800`, `String1000`, `String2500`, `String5500` | Valid UTF-8; at most n characters |
+| `identifierString[0..n]` | `IdentifierString6`, `IdentifierString20`, `IdentifierString36`, `IdentifierString40`, `IdentifierString50`, `IdentifierString128` | Only `a-z`, `A-Z`, `0-9`, `*-_=:+\|@.`; at most n characters; case-insensitive `Equal` |
+| `integer` | `Integer` | 32 bit (31 bit resolution, 1 sign bit) |
+| `decimal` | `Decimal` | Decimal notation; exact value |
+| `dateTime` | `DateTime` | RFC 3339; at most 3 decimal places (Generic, section 3.1) |
+
+The lengths are the ones that the datatypes of Part 2 use. `passwordString`,
+`AnyType` and `boolean` get no type: no datatype uses them. The rule of
+`decimal` on six decimal places applies only to messages sent to the
+Charging Station, so the message library checks it. The text rules of
+`integer` (no leading zeros, no plus sign) apply to the JSON text, so the
+OCPP-J library checks them.
+
+The datatypes (Part 2, Datatypes) and enumerations (Part 2, Enumerations)
+arrive in the next pull requests.
 
 ## Development
 

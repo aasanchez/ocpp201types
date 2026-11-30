@@ -172,7 +172,7 @@ text.
 
 - Type: one sentence that quotes the spec description, the list of fields
   with their type and cardinality (for classes), and a last line
-  `// Spec: OCPP 2.0.1 Edition 4, Part 2, section 2.N NameType.` Add the
+  `// Spec: OCPP 2.0.1 Edition 4, Part 2, Datatypes, section 2.N NameType.` Add the
   errata item when the errata sheet changes the text, for example
   `section 2.N UnitOfMeasureType, as corrected by errata 2026-09 item 2.17`.
 - Enumeration value: `// NameValue is "Value": "<spec description>"`.
