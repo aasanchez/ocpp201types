@@ -31,6 +31,6 @@ links the pull request.
 
 - README, AGENTS.md, CONTRIBUTING.md, CLA.md, CODE_OF_CONDUCT.md, this
   changelog and the package overview in doc.go
-  ([#2](https://github.com/aasanchez/ocpp201types/pull/2)).
+  ([#4](https://github.com/aasanchez/ocpp201types/pull/4)).
 
 [Unreleased]: https://github.com/aasanchez/ocpp201types/commits/main
