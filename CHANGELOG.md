@@ -21,16 +21,16 @@ links the pull request.
 
 - Go module `github.com/aasanchez/ocpp201types` (Go 1.26), and the lint
   config shared with the OCPP 1.6 libraries
-  ([#1](https://github.com/aasanchez/ocpp201types/pull/1)).
+  ([#3](https://github.com/aasanchez/ocpp201types/pull/3)).
 - CI, Weekly, Weekly Security, Dependency Review, Go Report Card and Release
   workflows, release scripts and Makefile, as in `ocpp16types`. The test
   steps set `pipefail`, so a failing test fails the job
-  ([#2](https://github.com/aasanchez/ocpp201types/pull/2)).
+  ([#1](https://github.com/aasanchez/ocpp201types/pull/1)).
 
 ### Documentation
 
 - README, AGENTS.md, CONTRIBUTING.md, CLA.md, CODE_OF_CONDUCT.md, this
   changelog and the package overview in doc.go
-  ([#3](https://github.com/aasanchez/ocpp201types/pull/3)).
+  ([#2](https://github.com/aasanchez/ocpp201types/pull/2)).
 
 [Unreleased]: https://github.com/aasanchez/ocpp201types/commits/main
