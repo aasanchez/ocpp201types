@@ -1,0 +1,36 @@
+# Changelog
+
+This file lists the changes in each release of `ocpp201types`. The version
+numbers follow [Semantic Versioning](https://semver.org/). v1.0.0 will be the
+first release. The module path has no major-version suffix: it stays
+`github.com/aasanchez/ocpp201types`.
+
+Each release groups its changes the [Conventional
+Changelog](https://github.com/conventional-changelog/conventional-changelog)
+way: breaking changes first, then features, bug fixes, documentation, and build
+and CI. Each line links the pull request that made the change.
+
+Every pull request that changes the public API or a validation rule adds a
+line to the `Unreleased` section, under the heading that fits. A line names the
+type or function, says what changed, cites the OCPP 2.0.1 Edition 4 section and
+links the pull request.
+
+## [Unreleased]
+
+### Build System and CI
+
+- Go module `github.com/aasanchez/ocpp201types` (Go 1.26), and the lint
+  config shared with the OCPP 1.6 libraries
+  ([#1](https://github.com/aasanchez/ocpp201types/pull/1)).
+- CI, Weekly, Weekly Security, Dependency Review, Go Report Card and Release
+  workflows, release scripts and Makefile, as in `ocpp16types`. The test
+  steps set `pipefail`, so a failing test fails the job
+  ([#2](https://github.com/aasanchez/ocpp201types/pull/2)).
+
+### Documentation
+
+- README, AGENTS.md, CONTRIBUTING.md, CLA.md, CODE_OF_CONDUCT.md, this
+  changelog and the package overview in doc.go
+  ([#3](https://github.com/aasanchez/ocpp201types/pull/3)).
+
+[Unreleased]: https://github.com/aasanchez/ocpp201types/commits/main
