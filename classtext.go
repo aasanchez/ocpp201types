@@ -2,6 +2,7 @@ package ocpp201types
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -48,5 +49,26 @@ func (c *classText) list(field string, length int) {
 func addOptional[T fmt.Stringer](text *classText, field string, value *T) {
 	if value != nil {
 		text.add(field, (*value).String())
+	}
+}
+
+// addOptionalBool writes the boolean field when value is not nil.
+func addOptionalBool(text *classText, field string, value *bool) {
+	if value != nil {
+		text.add(field, strconv.FormatBool(*value))
+	}
+}
+
+// secret writes a field that holds a password, a PIN or a key without its
+// value, so that debugging output does not leak it.
+func (c *classText) secret(field string) {
+	c.add(field, "[hidden]")
+}
+
+// addOptionalSecret writes the secret field (see secret) when value is not
+// nil.
+func addOptionalSecret[T any](text *classText, field string, value *T) {
+	if value != nil {
+		text.secret(field)
 	}
 }

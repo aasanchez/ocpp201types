@@ -106,15 +106,16 @@ the code.
   spec table, under its spec field name, and prints a list only by its
   length: `ChargingSchedulePeriodType{startPeriod: 0, limit: 16}`. The format
   is for debugging; the godoc says it may change.
-- Do not change `Id` to `ID`, even though Go style
+- Do not change `Id` to `ID` or `Url` to `URL` (`OcppCsmsUrl`, section
+  2.35), even though Go style
   ([Initialisms](https://go.dev/wiki/CodeReviewComments#initialisms)) asks for
   it. Do not add aliases with the Go spelling.
 
-`golangci.yml` tells the revive `var-naming` rule not to check the `ID`
-initialism, so the linter accepts the spec spelling. The rule still checks all
-other initialisms. Write initialisms that the spec does not name, such as
-`RFID` in test data, in the Go style. (The staticcheck check `ST1003` is off by
-default in golangci-lint.)
+`golangci.yml` tells the revive `var-naming` rule not to check the `ID` and
+`URL` initialisms, so the linter accepts the spec spelling. The rule still
+checks all other initialisms. Write initialisms that the spec does not name,
+such as `RFID` in test data, in the Go style. (The staticcheck check `ST1003`
+is off by default in golangci-lint.)
 
 ### Errors
 

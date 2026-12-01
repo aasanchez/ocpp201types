@@ -342,3 +342,21 @@ func enumRule(ocppType string) string {
 func invalidEnum(field, ocppType, value, section string) *ValidationError {
 	return invalidValue(field, ocppType, value, enumRule(ocppType), section)
 }
+
+// validator is a class with a rule that its zero value can break. Its
+// validate method returns nil for every value from its constructor.
+type validator interface {
+	validate() error
+}
+
+// optionalClass checks an optional class field of a class. It returns nil
+// when the field is absent (value is nil). Otherwise it returns the errors
+// of the validate method of the field, with field added to the front of
+// each Field path (see inField).
+func optionalClass[T validator](field string, value *T) error {
+	if value == nil {
+		return nil
+	}
+
+	return inField(field, (*value).validate())
+}

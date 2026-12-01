@@ -256,17 +256,8 @@ func (i IdTokenInfoType) validate() error {
 		),
 		i.checkChargingPriority(),
 		i.checkLanguage2(),
-	}
-
-	if i.groupIdToken != nil {
-		errs = append(errs, inField("groupIdToken", i.groupIdToken.validate()))
-	}
-
-	if i.personalMessage != nil {
-		errs = append(
-			errs,
-			inField("personalMessage", i.personalMessage.validate()),
-		)
+		optionalClass("groupIdToken", i.groupIdToken),
+		optionalClass("personalMessage", i.personalMessage),
 	}
 
 	return errors.Join(errs...)

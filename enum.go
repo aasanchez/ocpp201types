@@ -55,3 +55,24 @@ func requiredEnum[E enumeration](
 
 	return nil
 }
+
+// optionalEnum checks an optional enumeration field of a class. It returns
+// nil when the field is absent (value is nil) or holds a value of the
+// enumeration. It returns a [*ValidationError] that wraps [ErrEmptyValue]
+// when the field holds the empty string, and one that wraps
+// [ErrInvalidValue] when it holds any other string that is not a value of
+// the enumeration. enumSection is the section of the enumeration.
+func optionalEnum[E enumeration](
+	field, ocppType string,
+	value *E,
+	enumSection string,
+) error {
+	switch {
+	case value == nil || (*value).IsValid():
+		return nil
+	case *value == "":
+		return emptyEnum(field, ocppType, enumSection)
+	default:
+		return invalidEnum(field, ocppType, string(*value), enumSection)
+	}
+}
