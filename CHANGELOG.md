@@ -19,6 +19,11 @@ links the pull request.
 
 ### Features
 
+- The other 85 enumerations of Part 2, Enumerations, sections 3.1 to 3.88,
+  with `IsValid`, `String` and `Parse<Type>`. The values match the JSON
+  schemas of Part 3. `OCPPTransportEnumType` (3.61) keeps `SOAP`, because
+  section 3.61 and the schemas list it
+  ([#7](https://github.com/aasanchez/ocpp201types/pull/7)).
 - Core datatypes of Part 2, Datatypes: `AdditionalInfoType` (2.2),
   `ComponentType` (2.16), `EVSEType` (2.23, `id` > 0), `IdTokenInfoType`
   (2.27, `chargingPriority` -9 to 9, the `language2` rules),

@@ -12,9 +12,9 @@ Charge Point Protocol (OCPP) 2.0.1** specification, Edition 4, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes and the
-> core datatypes, and no release yet. The plan adds the other datatypes and
-> enumerations in small pull requests; v1.0.0 is the first release.
+> **Status:** in development. The module has the primitive datatypes, the
+> core datatypes and every enumeration, and no release yet. The plan adds the
+> other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
 
@@ -201,15 +201,106 @@ type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, and the content of `HTML` and `URI`
 messages. Advice such as "should" and "strongly advised" is not checked.
 
+`OCPPTransportEnumType` accepts `SOAP`, because section 3.61 and the JSON
+schemas list it. The sentence "SOAP is currently not a valid value for OCPP
+2.0" is a rule of the datatype that uses the value.
+
 ### Enumerations (Part 2, Enumerations)
 
 | Spec type | Section |
 |---|---|
+| `APNAuthenticationEnumType` | 3.1 |
+| `AttributeEnumType` | 3.2 |
 | `AuthorizationStatusEnumType` | 3.3 |
+| `AuthorizeCertificateStatusEnumType` | 3.4 |
+| `BootReasonEnumType` | 3.5 |
+| `CancelReservationStatusEnumType` | 3.6 |
+| `CertificateActionEnumType` | 3.7 |
+| `CertificateSignedStatusEnumType` | 3.8 |
+| `CertificateSigningUseEnumType` | 3.9 |
+| `ChangeAvailabilityStatusEnumType` | 3.10 |
+| `ChargingLimitSourceEnumType` | 3.11 |
+| `ChargingProfileKindEnumType` | 3.12 |
+| `ChargingProfilePurposeEnumType` | 3.13 |
+| `ChargingProfileStatusEnumType` | 3.14 |
+| `ChargingRateUnitEnumType` | 3.15 |
+| `ChargingStateEnumType` | 3.16 |
+| `ClearCacheStatusEnumType` | 3.17 |
+| `ClearChargingProfileStatusEnumType` | 3.18 |
+| `ClearMessageStatusEnumType` | 3.19 |
+| `ClearMonitoringStatusEnumType` | 3.20 |
+| `ComponentCriterionEnumType` | 3.21 |
+| `ConnectorEnumType` | 3.22 |
+| `ConnectorStatusEnumType` | 3.23 |
+| `CostKindEnumType` | 3.24 |
+| `CustomerInformationStatusEnumType` | 3.25 |
+| `DataEnumType` | 3.26 |
+| `DataTransferStatusEnumType` | 3.27 |
+| `DeleteCertificateStatusEnumType` | 3.28 |
+| `DisplayMessageStatusEnumType` | 3.29 |
+| `EnergyTransferModeEnumType` | 3.30 |
+| `EventNotificationEnumType` | 3.31 |
+| `EventTriggerEnumType` | 3.32 |
+| `FirmwareStatusEnumType` | 3.33 |
+| `GenericDeviceModelStatusEnumType` | 3.34 |
+| `GenericStatusEnumType` | 3.35 |
+| `GetCertificateIdUseEnumType` | 3.36 |
+| `GetCertificateStatusEnumType` | 3.37 |
+| `GetChargingProfileStatusEnumType` | 3.38 |
+| `GetDisplayMessagesStatusEnumType` | 3.39 |
+| `GetInstalledCertificateStatusEnumType` | 3.40 |
+| `GetVariableStatusEnumType` | 3.41 |
+| `HashAlgorithmEnumType` | 3.42 |
 | `IdTokenEnumType` | 3.43 |
+| `InstallCertificateStatusEnumType` | 3.44 |
+| `InstallCertificateUseEnumType` | 3.45 |
+| `Iso15118EVCertificateStatusEnumType` | 3.46 |
+| `LocationEnumType` | 3.47 |
+| `LogEnumType` | 3.48 |
+| `LogStatusEnumType` | 3.49 |
+| `MeasurandEnumType` | 3.50 |
 | `MessageFormatEnumType` | 3.51 |
+| `MessagePriorityEnumType` | 3.52 |
+| `MessageStateEnumType` | 3.53 |
+| `MessageTriggerEnumType` | 3.54 |
+| `MonitorEnumType` | 3.55 |
+| `MonitoringBaseEnumType` | 3.56 |
+| `MonitoringCriterionEnumType` | 3.57 |
+| `MutabilityEnumType` | 3.58 |
+| `NotifyEVChargingNeedsStatusEnumType` | 3.59 |
+| `OCPPInterfaceEnumType` | 3.60 |
+| `OCPPTransportEnumType` | 3.61 |
+| `OCPPVersionEnumType` | 3.62 |
+| `OperationalStatusEnumType` | 3.63 |
+| `PhaseEnumType` | 3.64 |
+| `PublishFirmwareStatusEnumType` | 3.65 |
+| `ReadingContextEnumType` | 3.66 |
+| `ReasonEnumType` | 3.67 |
+| `RecurrencyKindEnumType` | 3.68 |
+| `RegistrationStatusEnumType` | 3.69 |
+| `ReportBaseEnumType` | 3.70 |
+| `RequestStartStopStatusEnumType` | 3.71 |
+| `ReservationUpdateStatusEnumType` | 3.72 |
+| `ReserveNowStatusEnumType` | 3.73 |
+| `ResetEnumType` | 3.74 |
+| `ResetStatusEnumType` | 3.75 |
+| `SendLocalListStatusEnumType` | 3.76 |
+| `SetMonitoringStatusEnumType` | 3.77 |
+| `SetNetworkProfileStatusEnumType` | 3.78 |
+| `SetVariableStatusEnumType` | 3.79 |
+| `TransactionEventEnumType` | 3.80 |
+| `TriggerMessageStatusEnumType` | 3.81 |
+| `TriggerReasonEnumType` | 3.82 |
+| `UnlockStatusEnumType` | 3.83 |
+| `UnpublishFirmwareStatusEnumType` | 3.84 |
+| `UpdateEnumType` | 3.85 |
+| `UpdateFirmwareStatusEnumType` | 3.86 |
+| `UploadLogStatusEnumType` | 3.87 |
+| `VPNEnumType` | 3.88 |
 
-The other datatypes and enumerations arrive in the next pull requests.
+The table lists all 88 enumerations of section 3.
+
+The other datatypes arrive in the next pull requests.
 
 ## Development
 

@@ -83,6 +83,19 @@ linters:
           - revive
         text: "line-length-limit"
         source: '^\s+\w+ \w+ = "[^"]*"$'
+      - linters:
+          - lll
+        source: '^\s+\w+ \w+ = "[^"]*"$'
+      # Godoc quotes the spec text exactly, with its typos (CONTRIBUTING.md,
+      # "Godoc: cite the spec").
+      - path: attributeenumtype\.go
+        linters:
+          - misspell
+        source: '"Thne maximum'
+      - path: certificatesigninguseenumtype\.go
+        linters:
+          - dupword
+        source: 'connect the the CSMS'
       # The "// Output:" comment of an example must match the printed text
       # line by line, so a long output line cannot be wrapped.
       - path: example.*_test\.go
