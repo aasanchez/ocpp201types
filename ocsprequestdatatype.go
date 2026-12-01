@@ -56,6 +56,9 @@ type OCSPRequestDataTypeFields struct {
 // serialNumber ("without the prefix "0x" and without leading zeroes") and
 // the form of responderURL.
 //
+// Do not compare two OCSPRequestDataType values with ==: each optional field is a
+// pointer to a private copy. Compare the accessors one by one.
+//
 // Spec: OCPP 2.0.1 Edition 4, Part 2, Datatypes, section 2.36
 // OCSPRequestDataType.
 type OCSPRequestDataType struct {

@@ -31,6 +31,9 @@ type ModemTypeFields struct {
 // Section 2.33 states no rule beyond the field types, so every
 // ModemType, including the zero value ModemType{}, is valid.
 //
+// Do not compare two ModemType values with ==: each optional field is a
+// pointer to a private copy. Compare the accessors one by one.
+//
 // Spec: OCPP 2.0.1 Edition 4, Part 2, Datatypes, section 2.33 ModemType.
 type ModemType struct {
 	iccid      *IdentifierString20
