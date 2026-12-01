@@ -36,7 +36,7 @@ linters:
       # is a test input on purpose: the constructors must reject it. Its
       # fields are unexported, so it cannot list them.
       allow-empty-patterns:
-        - '^github\.com/aasanchez/ocpp201types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|AdditionalInfoType|APNType|ComponentType|CustomDataType|EVSEType|IdTokenInfoType|IdTokenType|MessageContentType|ModemType|StatusInfoType|VariableAttributeType|VariableCharacteristicsType|VariableType|ValidationError|VPNType)$'
+        - '^github\.com/aasanchez/ocpp201types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|AdditionalInfoType|APNType|CertificateHashDataType|ComponentType|CustomDataType|EVSEType|IdTokenInfoType|IdTokenType|MessageContentType|ModemType|StatusInfoType|VariableAttributeType|VariableCharacteristicsType|VariableType|ValidationError|VPNType)$'
     wsl_v5:
       allow-first-in-block: true
       allow-whole-block: false
@@ -96,6 +96,12 @@ linters:
         linters:
           - dupword
         source: 'connect the the CSMS'
+      # gofmt keeps the one result of an accessor on the line of its name,
+      # so a long class name and type cannot be wrapped.
+      - linters:
+          - revive
+        text: "line-length-limit"
+        source: '^func \(\w \w+\) \w+\(\) \S+ \{$'
       # The "// Output:" comment of an example must match the printed text
       # line by line, so a long output line cannot be wrapped.
       - path: example.*_test\.go

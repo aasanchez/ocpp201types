@@ -13,8 +13,8 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
-> core, provisioning and device-model datatypes and every enumeration, and
-> no release yet. The plan adds the
+> core, provisioning, device-model and security datatypes and every
+> enumeration, and no release yet. The plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -185,6 +185,9 @@ OCPP-J library checks them.
 |---|---|---|
 | `AdditionalInfoType` | 2.2 | None |
 | `APNType` | 2.3 | `apnAuthentication` required |
+| `AuthorizationData` | 2.4 | nested `idToken` and `idTokenInfo` valid |
+| `CertificateHashDataChainType` | 2.5 | `certificateType` required; nested `certificateHashData` valid; at most 4 `childCertificateHashData` items, each valid |
+| `CertificateHashDataType` | 2.6 | `hashAlgorithm` required |
 | `ChargingStationType` | 2.13 | None |
 | `ComponentType` | 2.16 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.17 | None |
@@ -197,6 +200,7 @@ OCPP-J library checks them.
 | `MessageContentType` | 2.30 | `format` required; `content` printable ASCII when `format` is `ASCII` (3.51) |
 | `ModemType` | 2.33 | None |
 | `NetworkConnectionProfileType` | 2.35 | `ocppVersion`, `ocppTransport` and `ocppInterface` required; `ocppTransport` is not `SOAP` (3.61); nested `vpn` and `apn` valid |
+| `OCSPRequestDataType` | 2.36 | `hashAlgorithm` required |
 | `ReportDataType` | 2.38 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
 | `SetVariableDataType` | 2.44 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.45 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
@@ -212,8 +216,11 @@ least one item.
 
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
-ISO 14443 and ISO 15693 tokens, and the content of `HTML` and `URI`
-messages. Advice such as "should" and "strongly advised" is not checked.
+ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI` messages,
+and the hexadecimal form of certificate hashes and serial numbers. Rules
+that depend on a message field are left to the message library, for
+example "Required when UpdateType is Full" (`AuthorizationData`). Advice such as "should" and "strongly advised" is not
+checked.
 
 `OCPPTransportEnumType` accepts `SOAP`, because section 3.61 and the JSON
 schemas list it. `NetworkConnectionProfileType` checks the sentence "SOAP is
