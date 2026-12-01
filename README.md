@@ -12,9 +12,9 @@ Charge Point Protocol (OCPP) 2.0.1** specification, Edition 4, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes and no
-> release yet. The plan adds the datatypes and enumerations in small pull
-> requests; v1.0.0 is the first release.
+> **Status:** in development. The module has the primitive datatypes and the
+> core datatypes, and no release yet. The plan adds the other datatypes and
+> enumerations in small pull requests; v1.0.0 is the first release.
 
 ## Overview
 
@@ -93,6 +93,32 @@ lower, _ := types.NewIdentifierString36("04a1b2c3")
 upper.Equal(lower) // true
 ```
 
+### Datatypes
+
+Each class has one constructor that takes a `<Class>Fields` struct of
+validated values and checks the rules of its section:
+
+```go
+idToken, err := types.NewIdentifierString36("04A1B2C3")
+if err != nil {
+    return err
+}
+
+token, err := types.NewIdTokenType(types.IdTokenTypeFields{
+    IdToken:        idToken,
+    Type:           types.IdTokenEnumTypeISO14443,
+    AdditionalInfo: nil,
+    CustomData:     nil,
+})
+```
+
+Enumerations have typed constants and a `Parse<Type>` function that
+matches the spec spelling exactly:
+
+```go
+tokenType, err := types.ParseIdTokenEnumType("eMAID") // IdTokenEnumTypeEMAID
+```
+
 ### Errors
 
 Every validation failure is a `*ValidationError`. It wraps `ErrEmptyValue`
@@ -129,7 +155,7 @@ The design is the one of `ocpp16types` v1.0.1:
   wraps `ErrEmptyValue` or `ErrInvalidValue`. The package never panics, logs
   or exits.
 - **`customData` on every class.** Part 2 leaves it out of the field tables,
-  but the JSON schemas allow it on every type (Part 2, block P, chapter 1),
+  but the JSON schemas allow it on every type (Part 2, DataTransfer, section 1),
   so every class has an optional `CustomData` field.
 - **Minimal API.** The package exports only what the spec needs.
 
@@ -152,8 +178,38 @@ Charging Station, so the message library checks it. The text rules of
 `integer` (no leading zeros, no plus sign) apply to the JSON text, so the
 OCPP-J library checks them.
 
-The datatypes (Part 2, Datatypes) and enumerations (Part 2, Enumerations)
-arrive in the next pull requests.
+### Datatypes (Part 2, Datatypes)
+
+| Spec type | Section | Rules checked besides the field types |
+|---|---|---|
+| `AdditionalInfoType` | 2.2 | None |
+| `ComponentType` | 2.16 | `evse`, when set, is a valid `EVSEType` |
+| `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
+| `EVSEType` | 2.23 | `id` > 0 |
+| `IdTokenInfoType` | 2.27 | `status` required; `chargingPriority` -9 to 9; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
+| `IdTokenType` | 2.28 | `type` required; `idToken` empty when `type` is `NoAuthorization` (3.43) |
+| `MessageContentType` | 2.30 | `format` required; `content` printable ASCII when `format` is `ASCII` (3.51) |
+| `StatusInfoType` | 2.47 | None |
+| `VariableType` | 2.53 | None |
+
+Every class has an optional `CustomData` field. An empty optional list is
+the same as an absent one: the JSON schemas give every optional list at
+least one item.
+
+Not checked, because the spec describes the value but states no rule a
+type library can check: RFC 5646 language codes, the hexadecimal form of
+ISO 14443 and ISO 15693 tokens, and the content of `HTML` and `URI`
+messages. Advice such as "should" and "strongly advised" is not checked.
+
+### Enumerations (Part 2, Enumerations)
+
+| Spec type | Section |
+|---|---|
+| `AuthorizationStatusEnumType` | 3.3 |
+| `IdTokenEnumType` | 3.43 |
+| `MessageFormatEnumType` | 3.51 |
+
+The other datatypes and enumerations arrive in the next pull requests.
 
 ## Development
 

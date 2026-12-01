@@ -13,8 +13,9 @@ import (
 // specLine is the line that the godoc of every exported type must hold.
 // See CONTRIBUTING.md, "Godoc: cite the spec".
 var specLine = regexp.MustCompile(
-	`Spec: OCPP 2\.0\.1 Edition 4, Part 2, (Generic|Datatypes|Enumerations), ` +
-		`sections? [0-9]+(\.[0-9]+)+`,
+	`Spec: OCPP 2\.0\.1 Edition 4, Part 2, ` +
+		`((Generic|Datatypes|Enumerations), sections? [0-9]+(\.[0-9]+)+|` +
+		`DataTransfer, section 1 )`,
 )
 
 // nonSpecType is the one exported type that the spec does not define, so
@@ -364,7 +365,8 @@ func checkAccessorDoc(t *testing.T, funcDecl *ast.FuncDecl) {
 	doc := oneLine(funcDecl.Doc.Text())
 	lead := regexp.MustCompile(
 		"^" + name + ` returns (a copy of )?(the spec field )?` +
-			field + ` \(section [0-9]+\.[0-9]+\)`,
+			field + ` \((section [0-9]+\.[0-9]+|DataTransfer, section 1|` +
+			`Part 3, JSON schema)\)`,
 	)
 
 	if !lead.MatchString(doc) {

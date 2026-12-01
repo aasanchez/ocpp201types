@@ -369,3 +369,33 @@ func TestValidationError_PackageLimits(t *testing.T) {
 	_, err = huge.Float64()
 	checkPackageLimit(t, "Decimal.Float64 out of range", err)
 }
+
+// testOuterField is the field that TestInField adds to the path.
+const testOuterField = "additionalInfo"
+
+func TestInField(t *testing.T) {
+	t.Parallel()
+
+	tests := map[string]string{
+		"":       testOuterField,
+		"type":   "additionalInfo.type",
+		"[0].id": "additionalInfo[0].id",
+	}
+
+	for inner, want := range tests {
+		validationErr := invalidValue(
+			inner, integerType, testDigitOne, testRule, primitiveSection,
+		)
+
+		err := inField(testOuterField, validationErr)
+		if !errors.Is(err, validationErr) || validationErr.Field != want {
+			t.Errorf("inField(%q) Field = %q, want %q",
+				inner, validationErr.Field, want)
+		}
+	}
+
+	err := inField(testOuterField, nil)
+	if err != nil {
+		t.Errorf(ErrorMethodMismatch, "inField(nil)", err, nil)
+	}
+}

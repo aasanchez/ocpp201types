@@ -58,6 +58,9 @@ and `ocpp201types`.
   Part 2, or its errata item. When the code and the spec differ, the spec
   wins. The spec source is the repository `aasanchez/ocpp.md`: `OCPP201.md`
   and the PDFs and JSON schemas in `spec.d/2.0.1/`.
+- **EVerest when the spec is not conclusive.** When the spec is silent or
+  ambiguous, follow the choice of [EVerest](https://everest.github.io/)
+  (`libocpp`, `everest-core`) and cite it in the pull request.
 - **Minimal API.** Export only what the spec needs. Weigh every new exported
   name.
 - **Report, do not decide.** Constructors return errors (`*ValidationError`

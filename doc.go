@@ -3,8 +3,9 @@
 // the errata sheet 2026-09, and the validation rules that the spec states
 // for them.
 //
-// The package is in development. It holds the primitive datatypes and the
-// errors; the datatypes and the enumerations arrive in the next pull
+// The package is in development. It holds the primitive datatypes, the
+// errors and the core datatypes (identifiers, components, variables and
+// status). The other datatypes and enumerations arrive in the next pull
 // requests.
 //
 // # Scope
@@ -36,6 +37,32 @@
 // The length of a string[0..n] and an identifierString[0..n] starts at 0,
 // so an empty value is valid.
 //
+// # Datatypes and enumerations
+//
+// Each class of Part 2, Datatypes, is a struct type with the spec name, for
+// example [IdTokenType]. It is built by one constructor that takes a
+// <Class>Fields struct of validated values, for example [NewIdTokenType]
+// and [IdTokenTypeFields], and checks the rules of its section. A class has
+// one accessor per field, which returns a copy. A constructor that checks
+// no rule cannot fail and returns no error.
+//
+// Each enumeration of Part 2, Enumerations, is a string type with typed
+// constants, an IsValid method, a String method and a Parse<Type> function,
+// for example [IdTokenEnumType], [IdTokenEnumTypeISO14443] and
+// [ParseIdTokenEnumType]. Parse<Type> matches the spec spelling exactly.
+//
+// The zero value of a class with a required enumeration, such as
+// IdTokenType{}, or with a stricter rule, such as EVSEType{} (id > 0), is
+// not valid. A constructor that takes such a class as a field rejects its
+// zero value, and the error names the path of the field, for example
+// "groupIdToken.type".
+//
+// # Custom data
+//
+// Every class has an optional CustomData field of type [CustomDataType].
+// It holds a vendorId and the other custom properties as JSON text, which
+// the package keeps but does not read.
+//
 // # Errors
 //
 // A constructor returns a [*ValidationError] for each rule that the input
@@ -56,7 +83,8 @@
 //
 // Every class has an optional CustomData field. Part 2 leaves customData out
 // of its field tables, but "A CustomData element exists as an optional
-// element in the JSON schemas of all types" (Part 2, block P, chapter 1).
+// element in the JSON schemas of all types" (Part 2, DataTransfer, section
+// 1).
 //
 // The package uses only the Go standard library.
 package ocpp201types

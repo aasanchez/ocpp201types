@@ -70,7 +70,9 @@ When changing validation or type definitions, include:
   method may panic on a zero value.
 - Give every class an optional `CustomData` field of type `CustomDataType`.
   Part 2 leaves it out of the field tables, but the JSON schemas allow it on
-  every type (Part 2, block P, chapter 1).
+  every type (Part 2, DataTransfer, section 1). Its accessor cites
+  `(DataTransfer, section 1)`. `CustomDataType` keeps `vendorId` and the
+  other properties as raw JSON text; the package does not read them.
 
 ### Naming
 
@@ -190,6 +192,8 @@ text.
   is the spec field name, then quote the spec text. An accessor that returns
   a pointer or a slice says `a copy of`; one that returns a pointer also says
   `or nil if the field is absent`. `godoc_spec_test.go` checks the start.
+  The accessors of `CustomDataType` cite `(Part 3, JSON schema)`, because
+  Part 2 has no table for it.
 - Class type: say whether `==` is correct for it (see doc.go, "Comparing
   values"). A class with a pointer or slice field is not comparable with
   `==` in a useful way.

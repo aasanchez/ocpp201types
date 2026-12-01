@@ -199,6 +199,13 @@ func isStandardPackage(path string) bool {
 	return err == nil && pkg.Goroot
 }
 
+// specReferences are references of the spec, such as [RFC5646], that the
+// godoc quotes as written. They are not Go identifiers, so pkg.go.dev shows
+// them as plain text, not as links.
+//
+//nolint:gochecknoglobals // A read-only table for the test.
+var specReferences = map[string]bool{"RFC5646": true}
+
 // TestGodoc_DocLinksResolve checks that every [Name] doc link names an
 // exported identifier of this package, or a standard library package, so
 // that pkg.go.dev shows it as a working link.
@@ -242,7 +249,7 @@ func checkDocLink(
 		name = link.Recv + "." + link.Name
 	}
 
-	if !symbols[name] {
+	if !symbols[name] && !specReferences[name] {
 		t.Errorf("doc link [%s]: no exported %s in this package", name, name)
 	}
 }
@@ -254,7 +261,11 @@ func TestGodoc_PackageDocHasHeadings(t *testing.T) {
 	t.Parallel()
 
 	for _, file := range parsePackageFiles(t) {
-		if file.Doc != nil && !hasHeading(file.Doc.Text()) {
+		// Text drops directives such as //nolint, so a file whose only
+		// comment before the package clause is a directive has no
+		// package doc.
+		if file.Doc != nil && file.Doc.Text() != "" &&
+			!hasHeading(file.Doc.Text()) {
 			t.Errorf("package doc has no %q lines", "# Heading")
 		}
 	}
