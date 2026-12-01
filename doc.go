@@ -5,8 +5,8 @@
 //
 // The package is in development. It holds the primitive datatypes, the
 // errors, the core datatypes (identifiers, components, variables and
-// status), the provisioning and device-model datatypes and all 88
-// enumerations. The other datatypes arrive in the next
+// status), the provisioning, device-model and security datatypes and all
+// 88 enumerations. The other datatypes arrive in the next
 // pull requests.
 //
 // # Scope

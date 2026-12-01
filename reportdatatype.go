@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"slices"
-	"strconv"
 )
 
 // Compile-time interface verification.
@@ -159,23 +158,11 @@ func (r ReportDataType) String() string {
 // returns the *ValidationError of variableAttribute, which wraps
 // [ErrEmptyValue]. validate never panics.
 func (r ReportDataType) validate() error {
-	const countAndCharacteristics = 2
-
-	errs := make(
-		[]error,
-		noLength,
-		len(r.variableAttribute)+countAndCharacteristics,
-	)
-	errs = append(errs, r.checkVariableAttributeCount())
-
-	for index, attribute := range r.variableAttribute {
-		field := variableAttributeField + "[" + strconv.Itoa(index) + "]"
-		errs = append(errs, optionalClass(field, &attribute))
+	errs := []error{
+		r.checkVariableAttributeCount(),
+		classItems(variableAttributeField, r.variableAttribute),
+		optionalClass("variableCharacteristics", r.variableCharacteristics),
 	}
-
-	errs = append(errs, optionalClass(
-		"variableCharacteristics", r.variableCharacteristics,
-	))
 
 	return errors.Join(errs...)
 }
@@ -184,24 +171,21 @@ func (r ReportDataType) validate() error {
 // items (cardinality 1..4).
 func (r ReportDataType) checkVariableAttributeCount() error {
 	count := len(r.variableAttribute)
-
-	switch {
-	case count == noLength:
+	if count == noLength {
 		return emptyValue(
 			variableAttributeField,
 			variableAttributeType,
 			variableAttributeRule,
 			reportDataSection,
 		)
-	case count > maxVariableAttributes:
-		return invalidValue(
-			variableAttributeField,
-			variableAttributeType,
-			itemCount(count),
-			variableAttributeRule,
-			reportDataSection,
-		)
-	default:
-		return nil
 	}
+
+	return maxItems(
+		variableAttributeField,
+		variableAttributeType,
+		variableAttributeRule,
+		reportDataSection,
+		count,
+		maxVariableAttributes,
+	)
 }

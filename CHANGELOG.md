@@ -19,6 +19,11 @@ links the pull request.
 
 ### Features
 
+- Security datatypes of Part 2, Datatypes: `AuthorizationData` (2.4),
+  `CertificateHashDataChainType` (2.5, at most 4
+  `childCertificateHashData` items), `CertificateHashDataType` (2.6) and
+  `OCSPRequestDataType` (2.36)
+  ([#9](https://github.com/aasanchez/ocpp201types/pull/9)).
 - Provisioning and device-model datatypes of Part 2, Datatypes: `APNType`
   (2.3), `ChargingStationType` (2.13), `ComponentVariableType` (2.17),
   `GetVariableDataType` (2.25), `GetVariableResultType` (2.26,

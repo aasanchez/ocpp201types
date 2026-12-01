@@ -360,3 +360,31 @@ func optionalClass[T validator](field string, value *T) error {
 
 	return inField(field, (*value).validate())
 }
+
+// classItems checks each item of a list field of a class. It returns the
+// errors of the validate method of each item, with "field[i]" added to the
+// front of each Field path (see inField), joined in order.
+func classItems[T validator](field string, list []T) error {
+	errs := make([]error, noLength, len(list))
+
+	for index, item := range list {
+		itemField := field + "[" + strconv.Itoa(index) + "]"
+		errs = append(errs, inField(itemField, item.validate()))
+	}
+
+	return errors.Join(errs...)
+}
+
+// maxItems checks that a list field of a class has at most limit items. It
+// returns a [*ValidationError] that wraps [ErrInvalidValue] when count is
+// larger, with the count of items as Value, for example "5 items".
+func maxItems(
+	field, ocppType, rule, section string,
+	count, limit int,
+) error {
+	if count <= limit {
+		return nil
+	}
+
+	return invalidValue(field, ocppType, itemCount(count), rule, section)
+}
