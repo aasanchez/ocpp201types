@@ -28,7 +28,7 @@ const (
 	// be incorporated into a local power schedule. Only valid for a Charging
 	// Station. Therefore evse.Id MUST be 0 in the SetChargingProfileRequest
 	// message."
-	ChargingProfilePurposeEnumTypeChargingStationExternalConstraints ChargingProfilePurposeEnumType = "ChargingStationExternalConstraints" //nolint:lll,revive // Spec name.
+	ChargingProfilePurposeEnumTypeChargingStationExternalConstraints ChargingProfilePurposeEnumType = "ChargingStationExternalConstraints"
 	// ChargingProfilePurposeEnumTypeChargingStationMaxProfile is
 	// "ChargingStationMaxProfile": "Configuration for the maximum power or
 	// current available for an entire Charging Station."

@@ -33,7 +33,7 @@ const (
 	// AttributeEnumTypeMinSet is "MinSet": "The minimal allowed value for
 	// this variable"
 	AttributeEnumTypeMinSet AttributeEnumType = "MinSet"
-	// AttributeEnumTypeMaxSet is "MaxSet": "The maximum allowed value for
+	// AttributeEnumTypeMaxSet is "MaxSet": "Thne maximum allowed value for
 	// this variable"
 	AttributeEnumTypeMaxSet AttributeEnumType = "MaxSet"
 )

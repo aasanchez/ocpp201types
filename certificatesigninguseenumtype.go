@@ -24,7 +24,7 @@ type CertificateSigningUseEnumType string
 const (
 	// CertificateSigningUseEnumTypeChargingStationCertificate is
 	// "ChargingStationCertificate": "Client side certificate used by the
-	// Charging Station to connect the CSMS."
+	// Charging Station to connect the the CSMS."
 	CertificateSigningUseEnumTypeChargingStationCertificate CertificateSigningUseEnumType = "ChargingStationCertificate"
 	// CertificateSigningUseEnumTypeV2GCertificate is "V2GCertificate": "Use
 	// for certificate for 15118 connections. This means that the certificate
