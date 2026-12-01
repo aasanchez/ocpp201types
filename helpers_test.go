@@ -1,6 +1,9 @@
 package ocpp201types
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
 
 // Format strings for test failure messages. They are defined in a _test.go
 // file so that they are not part of the public API.
@@ -63,6 +66,11 @@ func float64Of(t *testing.T, decimal Decimal) float64 {
 }
 
 const (
+	// errAccessorsFmt formats a value whose accessors return the wrong
+	// values.
+	errAccessorsFmt = "accessors = %v"
+	// methodString names the String method in a test failure.
+	methodString = "String()"
 	// errUnexpectedFmt formats an unexpected error in a test failure.
 	errUnexpectedFmt = "unexpected error: %v"
 	// testNotADate is text that is not a dateTime.
@@ -87,4 +95,58 @@ func mustInteger(t *testing.T, value int) Integer {
 	}
 
 	return integer
+}
+
+// must returns value and fails the test if err is not nil. Use it with a
+// constructor call: must(t)(NewString20("x")).
+func must[T any](t *testing.T) func(value T, err error) T {
+	t.Helper()
+
+	return func(value T, err error) T {
+		t.Helper()
+
+		if err != nil {
+			t.Fatalf(errUnexpectedFmt, err)
+		}
+
+		return value
+	}
+}
+
+// requireFieldErrors fails the test unless err holds one
+// *ValidationError for each field of fields, in order, and each wraps
+// sentinel.
+func requireFieldErrors(
+	t *testing.T,
+	err error,
+	sentinel error,
+	fields ...string,
+) {
+	t.Helper()
+
+	found := ValidationErrors(err)
+	if len(found) != len(fields) {
+		t.Fatalf("%d errors, want %d: %v", len(found), len(fields), err)
+	}
+
+	for index, field := range fields {
+		if found[index].Field != field {
+			t.Errorf("error %d: Field = %q, want %q",
+				index, found[index].Field, field)
+		}
+
+		if !errors.Is(found[index], sentinel) {
+			t.Errorf("error %d: %v does not wrap %v",
+				index, found[index], sentinel)
+		}
+	}
+}
+
+// wantString fails the test if got, the result of String, is not want.
+func wantString(t *testing.T, got, want string) {
+	t.Helper()
+
+	if got != want {
+		t.Errorf(ErrorMethodMismatch, methodString, got, want)
+	}
 }

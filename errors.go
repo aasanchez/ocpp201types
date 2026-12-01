@@ -203,6 +203,12 @@ func byteCount(n int) string {
 	return countOf(n, "byte")
 }
 
+// itemCount returns n as "1 item" or "N items", for the String method of a
+// class with a list.
+func itemCount(n int) string {
+	return countOf(n, "item")
+}
+
 // countOf returns n followed by noun, with an "s" unless n is 1.
 func countOf(count int, noun string) string {
 	const singular = 1
@@ -266,6 +272,26 @@ func walkEachValidationError(errs []error, visit func(*ValidationError)) {
 	}
 }
 
+// inField adds field to the front of the Field path of every
+// [*ValidationError] in err, and returns err. A constructor uses it when a
+// field of its class fails, so that the error names the full path, for
+// example "groupIdToken.idToken" or "additionalInfo[0].type". It returns nil
+// if err is nil.
+func inField(field string, err error) error {
+	walkValidationErrors(err, func(validationErr *ValidationError) {
+		switch {
+		case validationErr.Field == "":
+			validationErr.Field = field
+		case strings.HasPrefix(validationErr.Field, "["):
+			validationErr.Field = field + validationErr.Field
+		default:
+			validationErr.Field = field + "." + validationErr.Field
+		}
+	})
+
+	return err
+}
+
 // invalidValue returns a [*ValidationError] that wraps [ErrInvalidValue].
 // field is empty for a primitive; a class passes the name of its field.
 func invalidValue(
@@ -291,4 +317,28 @@ func emptyValue(field, ocppType, rule, section string) *ValidationError {
 		Section: section,
 		Err:     ErrEmptyValue,
 	}
+}
+
+// emptyEnum returns a [*ValidationError] that wraps [ErrEmptyValue] for an
+// empty value of the enumeration ocppType, defined in the given spec
+// section. The empty string is not a value of any enumeration.
+func emptyEnum(field, ocppType, section string) *ValidationError {
+	return emptyValue(
+		field,
+		ocppType,
+		"the empty string is not a value of the "+ocppType+" enumeration",
+		section,
+	)
+}
+
+// enumRule returns the rule that a value of the enumeration ocppType
+// breaks when it is not one of the values of ocppType.
+func enumRule(ocppType string) string {
+	return "not a value of the " + ocppType + " enumeration"
+}
+
+// invalidEnum returns a [*ValidationError] for a value that is not one of the
+// values of the enumeration ocppType, defined in the given spec section.
+func invalidEnum(field, ocppType, value, section string) *ValidationError {
+	return invalidValue(field, ocppType, value, enumRule(ocppType), section)
 }

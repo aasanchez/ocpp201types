@@ -19,6 +19,19 @@ links the pull request.
 
 ### Features
 
+- Core datatypes of Part 2, Datatypes: `AdditionalInfoType` (2.2),
+  `ComponentType` (2.16), `EVSEType` (2.23, `id` > 0), `IdTokenInfoType`
+  (2.27, `chargingPriority` -9 to 9, the `language2` rules),
+  `IdTokenType` (2.28, empty `idToken` for `NoAuthorization`),
+  `MessageContentType` (2.30, printable ASCII for `ASCII`),
+  `StatusInfoType` (2.47) and `VariableType` (2.53)
+  ([#6](https://github.com/aasanchez/ocpp201types/pull/6)).
+- `CustomDataType` with `vendorId` and the custom properties as JSON text,
+  and an optional `CustomData` field on every class (Part 2, DataTransfer,
+  section 1) ([#6](https://github.com/aasanchez/ocpp201types/pull/6)).
+- Enumerations `AuthorizationStatusEnumType` (3.3), `IdTokenEnumType`
+  (3.43) and `MessageFormatEnumType` (3.51), with `IsValid`, `String` and
+  `Parse<Type>` ([#6](https://github.com/aasanchez/ocpp201types/pull/6)).
 - Primitive datatypes of Part 2, Generic, section 2.1.4: `String8` to
   `String5500` (string[0..n], valid UTF-8, at most n characters),
   `IdentifierString6` to `IdentifierString128` (identifierString[0..n], its
@@ -41,6 +54,8 @@ links the pull request.
 
 ### Documentation
 
+- AGENTS.md: when the spec is not conclusive, follow EVerest and cite it
+  ([#6](https://github.com/aasanchez/ocpp201types/pull/6)).
 - README, AGENTS.md, CONTRIBUTING.md, CLA.md, CODE_OF_CONDUCT.md, this
   changelog and the package overview in doc.go
   ([#4](https://github.com/aasanchez/ocpp201types/pull/4)).

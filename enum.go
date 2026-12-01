@@ -1,0 +1,57 @@
+package ocpp201types
+
+// enumeration is the set of OCPP 2.0.1 enumeration types in this package.
+// Each one is a string type with an IsValid method that reports whether the
+// value is one of the spellings in its section of Part 2, Enumerations.
+type enumeration interface {
+	~string
+	IsValid() bool
+}
+
+// parseEnum converts input to the enumeration type T. It accepts input only
+// if it is exactly one of the values of T: the match is case-sensitive and
+// input is not trimmed. typeName and section name the type and its section,
+// for example "IdTokenEnumType" and "Enumerations 3.43". It returns a
+// [*ValidationError] that wraps [ErrEmptyValue] if input is empty, and one
+// that wraps [ErrInvalidValue] if input is any other text that is not a
+// value of T.
+//
+//nolint:ireturn // T is a concrete enumeration type, not an interface.
+func parseEnum[T enumeration](input, typeName, section string) (T, error) {
+	if input == "" {
+		return "", emptyEnum("", typeName, section)
+	}
+
+	value := T(input)
+	if !value.IsValid() {
+		return "", invalidEnum("", typeName, input, section)
+	}
+
+	return value, nil
+}
+
+// requiredEnum checks a required enumeration field of a class. It returns a
+// [*ValidationError] that wraps [ErrEmptyValue] when the field is empty, as
+// in the zero value of the class, and one that wraps [ErrInvalidValue] when
+// the field holds a string that is not a value of the enumeration. It
+// returns nil when the field holds a value of the enumeration.
+//
+// rule and section are those of the class field, for example the
+// description of status and "Datatypes 2.27" for [IdTokenInfoType].
+// enumSection is the section of the enumeration, for example
+// "Enumerations 3.3" for [AuthorizationStatusEnumType].
+func requiredEnum[E enumeration](
+	field, ocppType string,
+	value E,
+	rule, section, enumSection string,
+) error {
+	if value == "" {
+		return emptyValue(field, ocppType, rule, section)
+	}
+
+	if !value.IsValid() {
+		return invalidEnum(field, ocppType, string(value), enumSection)
+	}
+
+	return nil
+}
