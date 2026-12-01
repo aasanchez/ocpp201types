@@ -219,8 +219,8 @@ type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI` messages,
 and the hexadecimal form of certificate hashes and serial numbers. Rules
 that depend on a message field are left to the message library, for
-example "Required when UpdateType is Full" (`AuthorizationData`). Advice such as "should" and "strongly advised" is not
-checked.
+example "Required when UpdateType is Full" (`AuthorizationData`). Advice
+such as "should" and "strongly advised" is not checked.
 
 `OCPPTransportEnumType` accepts `SOAP`, because section 3.61 and the JSON
 schemas list it. `NetworkConnectionProfileType` checks the sentence "SOAP is
