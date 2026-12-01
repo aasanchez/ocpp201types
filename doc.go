@@ -3,7 +3,9 @@
 // the errata sheet 2026-09, and the validation rules that the spec states
 // for them.
 //
-// The package is in development: the types arrive in the next releases.
+// The package is in development. It holds the primitive datatypes and the
+// errors; the datatypes and the enumerations arrive in the next pull
+// requests.
 //
 // # Scope
 //
@@ -11,6 +13,37 @@
 // their fields belong to a message library, and JSON encoding (Part 4,
 // OCPP-J) belongs to a transport library. OCPP 2.1 belongs to a separate
 // library.
+//
+// # Primitive datatypes
+//
+// Part 2, Generic, section 2.1.4 (Table 1) defines the primitive datatypes.
+// The package has one type for each primitive and each length that the
+// datatypes use:
+//
+//   - string[0..n]: [String8] to [String5500], one type per length, for
+//     example [String20] for string[0..20]. Valid UTF-8, at most n
+//     characters. A string is case-sensitive.
+//   - identifierString[0..n]: [IdentifierString6] to
+//     [IdentifierString128], for example [IdentifierString36] for the
+//     idToken. Only a-z, A-Z, 0-9 and the characters *-_=:+|@. are allowed.
+//     An identifierString is case-insensitive: compare two values with
+//     Equal.
+//   - integer: [Integer], a 32 bit signed number.
+//   - decimal: [Decimal], an exact decimal number.
+//   - dateTime: [DateTime], an RFC 3339 date and time with at most 3
+//     decimal places (Generic, section 3.1), stored in UTC.
+//
+// The length of a string[0..n] and an identifierString[0..n] starts at 0,
+// so an empty value is valid.
+//
+// # Errors
+//
+// A constructor returns a [*ValidationError] for each rule that the input
+// breaks. It wraps [ErrEmptyValue] for an empty value that the spec does
+// not allow, and [ErrInvalidValue] for any other broken rule. Its fields
+// name the OCPP type, the rule in the words of the spec and the section.
+// [ValidationErrors] returns every *ValidationError of an error. The error
+// text gives the length of the rejected value, never the value itself.
 //
 // # Design
 //
