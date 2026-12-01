@@ -3,6 +3,7 @@ package ocpp201types
 import (
 	"strings"
 	"testing"
+	"unicode"
 )
 
 // testUnknownValue is not a value of any enumeration.
@@ -49,7 +50,7 @@ func enumCaseOf[T interface {
 
 // enumCases returns one case for each enumeration of the package.
 func enumCases() []enumCase {
-	return []enumCase{
+	return append([]enumCase{
 		enumCaseOf(
 			authorizationStatusType,
 			authorizationStatusSection,
@@ -93,7 +94,7 @@ func enumCases() []enumCase {
 			},
 			ParseMessageFormatEnumType,
 		),
-	}
+	}, generatedEnumCases()...)
 }
 
 func TestEnumerations_Valid(t *testing.T) {
@@ -132,7 +133,7 @@ func TestEnumerations_Invalid(t *testing.T) {
 	for _, test := range enumCases() {
 		inputs := []string{
 			testUnknownValue,
-			strings.ToLower(test.values[firstIndex]),
+			swapCase(test.values[firstIndex]),
 			" " + test.values[firstIndex],
 		}
 
@@ -177,4 +178,16 @@ func TestEnumerations_Empty(t *testing.T) {
 			Err:     ErrEmptyValue,
 		})
 	}
+}
+
+// swapCase returns value with the case of each letter swapped, so that the
+// result differs from value only by case.
+func swapCase(value string) string {
+	return strings.Map(func(char rune) rune {
+		if unicode.IsUpper(char) {
+			return unicode.ToLower(char)
+		}
+
+		return unicode.ToUpper(char)
+	}, value)
 }

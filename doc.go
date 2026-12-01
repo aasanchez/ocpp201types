@@ -4,9 +4,9 @@
 // for them.
 //
 // The package is in development. It holds the primitive datatypes, the
-// errors and the core datatypes (identifiers, components, variables and
-// status). The other datatypes and enumerations arrive in the next pull
-// requests.
+// errors, the core datatypes (identifiers, components, variables and
+// status) and all 88 enumerations. The other datatypes arrive in the next
+// pull requests.
 //
 // # Scope
 //

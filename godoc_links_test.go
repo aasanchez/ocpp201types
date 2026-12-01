@@ -204,7 +204,7 @@ func isStandardPackage(path string) bool {
 // them as plain text, not as links.
 //
 //nolint:gochecknoglobals // A read-only table for the test.
-var specReferences = map[string]bool{"RFC5646": true}
+var specReferences = map[string]bool{"RFC3339": true, "RFC5646": true}
 
 // TestGodoc_DocLinksResolve checks that every [Name] doc link names an
 // exported identifier of this package, or a standard library package, so
