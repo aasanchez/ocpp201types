@@ -13,7 +13,8 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
-> core datatypes and every enumeration, and no release yet. The plan adds the
+> core, provisioning and device-model datatypes and every enumeration, and
+> no release yet. The plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -183,14 +184,27 @@ OCPP-J library checks them.
 | Spec type | Section | Rules checked besides the field types |
 |---|---|---|
 | `AdditionalInfoType` | 2.2 | None |
+| `APNType` | 2.3 | `apnAuthentication` required |
+| `ChargingStationType` | 2.13 | None |
 | `ComponentType` | 2.16 | `evse`, when set, is a valid `EVSEType` |
+| `ComponentVariableType` | 2.17 | None |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `EVSEType` | 2.23 | `id` > 0 |
+| `GetVariableDataType` | 2.25 | `attributeType`, when set, in its enumeration |
+| `GetVariableResultType` | 2.26 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
 | `IdTokenInfoType` | 2.27 | `status` required; `chargingPriority` -9 to 9; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.28 | `type` required; `idToken` empty when `type` is `NoAuthorization` (3.43) |
 | `MessageContentType` | 2.30 | `format` required; `content` printable ASCII when `format` is `ASCII` (3.51) |
+| `ModemType` | 2.33 | None |
+| `NetworkConnectionProfileType` | 2.35 | `ocppVersion`, `ocppTransport` and `ocppInterface` required; `ocppTransport` is not `SOAP` (3.61); nested `vpn` and `apn` valid |
+| `ReportDataType` | 2.38 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
+| `SetVariableDataType` | 2.44 | `attributeType`, when set, in its enumeration |
+| `SetVariableResultType` | 2.45 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
 | `StatusInfoType` | 2.47 | None |
+| `VariableAttributeType` | 2.50 | `value` present unless `mutability` is `WriteOnly` |
+| `VariableCharacteristicsType` | 2.51 | `dataType` required; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
 | `VariableType` | 2.53 | None |
+| `VPNType` | 2.54 | `type` required |
 
 Every class has an optional `CustomData` field. An empty optional list is
 the same as an absent one: the JSON schemas give every optional list at
@@ -202,8 +216,12 @@ ISO 14443 and ISO 15693 tokens, and the content of `HTML` and `URI`
 messages. Advice such as "should" and "strongly advised" is not checked.
 
 `OCPPTransportEnumType` accepts `SOAP`, because section 3.61 and the JSON
-schemas list it. The sentence "SOAP is currently not a valid value for OCPP
-2.0" is a rule of the datatype that uses the value.
+schemas list it. `NetworkConnectionProfileType` checks the sentence "SOAP is
+currently not a valid value for OCPP 2.0".
+
+`String()` hides the values of passwords, PINs and keys (`apnPassword`,
+`simPin`, the `password` and `key` of `VPNType`), so that debugging output
+does not leak them. The accessors return them.
 
 ### Enumerations (Part 2, Enumerations)
 

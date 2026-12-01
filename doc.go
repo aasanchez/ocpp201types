@@ -5,7 +5,8 @@
 //
 // The package is in development. It holds the primitive datatypes, the
 // errors, the core datatypes (identifiers, components, variables and
-// status) and all 88 enumerations. The other datatypes arrive in the next
+// status), the provisioning and device-model datatypes and all 88
+// enumerations. The other datatypes arrive in the next
 // pull requests.
 //
 // # Scope
@@ -44,7 +45,10 @@
 // <Class>Fields struct of validated values, for example [NewIdTokenType]
 // and [IdTokenTypeFields], and checks the rules of its section. A class has
 // one accessor per field, which returns a copy. A constructor that checks
-// no rule cannot fail and returns no error.
+// no rule cannot fail and returns no error. A boolean field is a Go bool,
+// or a *bool when it is optional. The String method of a class hides the
+// values of passwords, PINs and keys, for example in [APNType] and
+// [VPNType].
 //
 // Each enumeration of Part 2, Enumerations, is a string type with typed
 // constants, an IsValid method, a String method and a Parse<Type> function,
