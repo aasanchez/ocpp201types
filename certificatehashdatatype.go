@@ -63,8 +63,8 @@ type CertificateHashDataTypeFields struct {
 // for them: the hexadecimal form of the hashes, and the form of
 // serialNumber ("without the prefix "0x" and without leading zeroes").
 //
-// Do not compare two CertificateHashDataType values with ==: each optional field is a
-// pointer to a private copy. Compare the accessors one by one.
+// Do not compare two CertificateHashDataType values with ==: each optional
+// field is a pointer to a private copy. Compare the accessors one by one.
 //
 // Spec: OCPP 2.0.1 Edition 4, Part 2, Datatypes, section 2.6
 // CertificateHashDataType.
