@@ -1,5 +1,10 @@
 package ocpp201types
 
+import (
+	"errors"
+	"strconv"
+)
+
 // enumeration is the set of OCPP 2.0.1 enumeration types in this package.
 // Each one is a string type with an IsValid method that reports whether the
 // value is one of the spellings in its section of Part 2, Enumerations.
@@ -75,4 +80,25 @@ func optionalEnum[E enumeration](
 	default:
 		return invalidEnum(field, ocppType, string(*value), enumSection)
 	}
+}
+
+// enumItems checks each item of a list field of enumeration values. It
+// returns, joined in order, the error of optionalEnum for each item that
+// is not a value of the enumeration, with "field[i]" as its Field.
+func enumItems[E enumeration](
+	field, ocppType string,
+	list []E,
+	enumSection string,
+) error {
+	errs := make([]error, noLength, len(list))
+
+	for index, item := range list {
+		itemField := field + "[" + strconv.Itoa(index) + "]"
+		errs = append(
+			errs,
+			optionalEnum(itemField, ocppType, &item, enumSection),
+		)
+	}
+
+	return errors.Join(errs...)
 }

@@ -13,9 +13,10 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
-> core, provisioning, device-model, security, transaction and metering
-> datatypes and every enumeration, and no release yet. The plan adds the
-> other datatypes in small pull requests; v1.0.0 is the first release.
+> core, provisioning, device-model, security, transaction, metering and
+> charging-needs datatypes and every enumeration, and no release yet. The
+> plan adds the other datatypes in small pull requests; v1.0.0 is the first
+> release.
 
 ## Overview
 
@@ -183,15 +184,21 @@ OCPP-J library checks them.
 
 | Spec type | Section | Rules checked besides the field types |
 |---|---|---|
+| `ACChargingParametersType` | 2.1 | None |
 | `AdditionalInfoType` | 2.2 | None |
 | `APNType` | 2.3 | `apnAuthentication` required |
 | `AuthorizationData` | 2.4 | nested `idToken` and `idTokenInfo` valid |
 | `CertificateHashDataChainType` | 2.5 | `certificateType` required; nested `certificateHashData` valid; at most 4 `childCertificateHashData` items, each valid |
 | `CertificateHashDataType` | 2.6 | `hashAlgorithm` required |
+| `ChargingLimitType` | 2.7 | `chargingLimitSource` required |
+| `ChargingNeedsType` | 2.8 | `requestedEnergyTransfer` required |
+| `ChargingProfileCriterionType` | 2.9 | `chargingProfilePurpose`, when set, in its enumeration; `stackLevel` >= 0; at most 4 `chargingLimitSource` items, each in its enumeration |
 | `ChargingStationType` | 2.13 | None |
+| `ClearChargingProfileType` | 2.14 | `chargingProfilePurpose`, when set, in its enumeration |
 | `ComponentType` | 2.16 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.17 | None |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
+| `DCChargingParametersType` | 2.21 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
 | `EVSEType` | 2.23 | `id` > 0 |
 | `GetVariableDataType` | 2.25 | `attributeType`, when set, in its enumeration |
 | `GetVariableResultType` | 2.26 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
@@ -223,7 +230,10 @@ Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI` messages,
 the hexadecimal form of certificate hashes and serial numbers, and the
-Base64 form of signed meter values. Rules
+Base64 form of signed meter values, and the units of measure (Wh, A, W).
+A rule that depends on a configuration variable is not checked either, for
+example the limit `ChargingProfileEntries.maxLimit` on the number of
+`chargingProfileId` items. Rules
 that depend on a message field are left to the message library, for
 example "Required when UpdateType is Full" (`AuthorizationData`). Advice
 such as "should" and "strongly advised" is not checked.
