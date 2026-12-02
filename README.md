@@ -13,8 +13,8 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
-> core, provisioning, device-model and security datatypes and every
-> enumeration, and no release yet. The plan adds the
+> core, provisioning, device-model, security, transaction and metering
+> datatypes and every enumeration, and no release yet. The plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -198,13 +198,18 @@ OCPP-J library checks them.
 | `IdTokenInfoType` | 2.27 | `status` required; `chargingPriority` -9 to 9; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.28 | `type` required; `idToken` empty when `type` is `NoAuthorization` (3.43) |
 | `MessageContentType` | 2.30 | `format` required; `content` printable ASCII when `format` is `ASCII` (3.51) |
+| `MeterValueType` | 2.32 | at least one `sampledValue` item, each valid |
 | `ModemType` | 2.33 | None |
 | `NetworkConnectionProfileType` | 2.35 | `ocppVersion`, `ocppTransport` and `ocppInterface` required; `ocppTransport` is not `SOAP` (3.61); nested `vpn` and `apn` valid |
 | `OCSPRequestDataType` | 2.36 | `hashAlgorithm` required |
 | `ReportDataType` | 2.38 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
+| `SampledValueType` | 2.41 | `context`, `measurand`, `phase` and `location`, when set, in their enumerations |
 | `SetVariableDataType` | 2.44 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.45 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
+| `SignedMeterValueType` | 2.46 | None |
 | `StatusInfoType` | 2.47 | None |
+| `TransactionType` | 2.48 | `chargingState` and `stoppedReason`, when set, in their enumerations |
+| `UnitOfMeasureType` | 2.49, errata 2.17 | None |
 | `VariableAttributeType` | 2.50 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.51 | `dataType` required; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
 | `VariableType` | 2.53 | None |
@@ -217,7 +222,8 @@ least one item.
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI` messages,
-and the hexadecimal form of certificate hashes and serial numbers. Rules
+the hexadecimal form of certificate hashes and serial numbers, and the
+Base64 form of signed meter values. Rules
 that depend on a message field are left to the message library, for
 example "Required when UpdateType is Full" (`AuthorizationData`). Advice
 such as "should" and "strongly advised" is not checked.

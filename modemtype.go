@@ -1,3 +1,4 @@
+//nolint:dupl // Each class follows one pattern (CONTRIBUTING.md).
 package ocpp201types
 
 import "fmt"

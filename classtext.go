@@ -52,6 +52,12 @@ func addOptional[T fmt.Stringer](text *classText, field string, value *T) {
 	}
 }
 
+// size writes a long text field by its length only, for example
+// "publicKey: [88 bytes]".
+func (c *classText) size(field, value string) {
+	c.add(field, "["+byteCount(len(value))+"]")
+}
+
 // addOptionalBool writes the boolean field when value is not nil.
 func addOptionalBool(text *classText, field string, value *bool) {
 	if value != nil {
