@@ -19,6 +19,11 @@ links the pull request.
 
 ### Features
 
+- Transaction and metering datatypes of Part 2, Datatypes:
+  `MeterValueType` (2.32, at least one `sampledValue` item),
+  `SampledValueType` (2.41), `SignedMeterValueType` (2.46),
+  `TransactionType` (2.48) and `UnitOfMeasureType` (2.49, errata 2026-09
+  item 2.17) ([#10](https://github.com/aasanchez/ocpp201types/pull/10)).
 - Security datatypes of Part 2, Datatypes: `AuthorizationData` (2.4),
   `CertificateHashDataChainType` (2.5, at most 4
   `childCertificateHashData` items), `CertificateHashDataType` (2.6) and
