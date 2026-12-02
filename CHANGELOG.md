@@ -114,6 +114,14 @@ links the pull request.
   that each field godoc states
   ([#14](https://github.com/aasanchez/ocpp201types/pull/14)).
 
+- Fuzz tests (`tests_fuzz`, build tag `fuzz`) for every string and
+  identifierString type, `Equal`, `NewInteger`, `NewDecimal`,
+  `NewDateTime`, the 88 `Parse<Type>` functions and the rules of
+  `ChargingSchedulePeriodType`, `VariableMonitoringType` and
+  `DCChargingParametersType`; benchmarks (`tests_benchmark`, build tag
+  `bench`) of the primitives and the largest classes
+  ([#15](https://github.com/aasanchez/ocpp201types/pull/15)).
+
 ### Documentation
 
 - AGENTS.md: when the spec is not conclusive, follow EVerest and cite it
