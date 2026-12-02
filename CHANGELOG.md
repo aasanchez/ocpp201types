@@ -1,7 +1,7 @@
 # Changelog
 
 This file lists the changes in each release of `ocpp201types`. The version
-numbers follow [Semantic Versioning](https://semver.org/). v1.0.0 will be the
+numbers follow [Semantic Versioning](https://semver.org/). v1.0.0 is the
 first release. The module path has no major-version suffix: it stays
 `github.com/aasanchez/ocpp201types`.
 
@@ -16,6 +16,14 @@ type or function, says what changed, cites the OCPP 2.0.1 Edition 4 section and
 links the pull request.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-02
+
+The first stable release. It holds the primitive datatypes, all 54
+datatypes and all 88 enumerations of OCPP 2.0.1 Edition 4, Part 2, with the
+errata sheet 2026-09, and the rules that Part 2 states for them. Tests check
+every type against the official JSON schemas of Part 3, and fuzz tests
+check every constructor that reads text or a number.
 
 ### Features
 
@@ -130,4 +138,5 @@ links the pull request.
   changelog and the package overview in doc.go
   ([#4](https://github.com/aasanchez/ocpp201types/pull/4)).
 
-[Unreleased]: https://github.com/aasanchez/ocpp201types/commits/main
+[Unreleased]: https://github.com/aasanchez/ocpp201types/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/aasanchez/ocpp201types/releases/tag/v1.0.0
