@@ -19,6 +19,13 @@ links the pull request.
 
 ### Features
 
+- Charging-needs and smart-charging datatypes of Part 2, Datatypes:
+  `ACChargingParametersType` (2.1), `ChargingLimitType` (2.7),
+  `ChargingNeedsType` (2.8), `ChargingProfileCriterionType` (2.9,
+  `stackLevel` 0 or more, at most 4 `chargingLimitSource` items),
+  `ClearChargingProfileType` (2.14) and `DCChargingParametersType` (2.21,
+  `stateOfCharge`, `fullSoC` and `bulkSoC` from 0 to 100)
+  ([#11](https://github.com/aasanchez/ocpp201types/pull/11)).
 - Transaction and metering datatypes of Part 2, Datatypes:
   `MeterValueType` (2.32, at least one `sampledValue` item),
   `SampledValueType` (2.41), `SignedMeterValueType` (2.46),
