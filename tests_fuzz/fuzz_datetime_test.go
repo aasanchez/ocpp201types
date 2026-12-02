@@ -1,0 +1,86 @@
+//go:build fuzz
+
+package testsfuzz
+
+import (
+	"regexp"
+	"testing"
+
+	types "github.com/aasanchez/ocpp201types"
+)
+
+// dateTimeShape is the RFC 3339 date-time shape that NewDateTime accepts,
+// with the fraction of a second limited to 3 digits (Part 2, Generic,
+// section 3.1: "The number of decimal places SHALL NOT exceed the maximum
+// of 3"). It is written as a regular expression, so the fuzzer checks the
+// hand-written shape check in NewDateTime against an independent rule. RFC
+// 3339 section 5.6 allows a lower case "t" and "z".
+var dateTimeShape = regexp.MustCompile(
+	`^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}` +
+		`(\.[0-9]{1,3})?([Zz]|[+-][0-9]{2}:[0-9]{2})$`,
+)
+
+func FuzzDateTime(f *testing.F) {
+	f.Add("")
+	f.Add("2024-01-15T10:30:00Z")
+	f.Add("2024-01-15T10:30:00+05:00")
+	f.Add("2024-01-15T10:30:00.123Z")
+	f.Add("2024-01-15T10:30:00.1234Z")
+	f.Add("2024-01-15T10:30:00.000Z")
+	f.Add("2024-01-15T10:30:00.0000Z")
+	f.Add("2024-01-15T05:30:00-05:00")
+	f.Add("0000-01-01T00:30:00+01:00")
+	f.Add("2024-01-15T10:30:00+24:00")
+	f.Add("2024-01-15T10:30:00+01:60")
+	f.Add("9999-12-31T23:30:00-01:00")
+	f.Add("not-a-date")
+	f.Add("2024-13-01T00:00:00Z")
+	f.Add("2024-02-30T00:00:00Z")
+	f.Add("2024-01-15T1:30:00Z")
+	f.Add("2024-01-15T10:30:00,123Z")
+	f.Add("2024-01-15T10:30:00.Z")
+	f.Add("2016-12-31T23:59:60Z")
+	f.Add("2016-12-31T10:30:60Z")
+	f.Add("2024-01-15t10:30:00z")
+
+	f.Fuzz(func(t *testing.T, input string) {
+		skipLarge(t, input)
+
+		dateTime, err := types.NewDateTime(input)
+		if err != nil {
+			checkRejected(t, dateTime, err, isExpectedError)
+
+			return
+		}
+
+		checkDateTimeAccepted(t, input, dateTime)
+	})
+}
+
+// checkDateTimeAccepted checks a DateTime that NewDateTime accepted: its
+// input has the RFC 3339 shape with at most 3 fraction digits, and its
+// String form builds the same value.
+func checkDateTimeAccepted(
+	t *testing.T,
+	input string,
+	dateTime types.DateTime,
+) {
+	t.Helper()
+
+	if !dateTimeShape.MatchString(input) {
+		t.Fatalf("accepted %q, which is not RFC 3339 with at most 3 "+
+			"fraction digits", input)
+	}
+
+	text := dateTime.String()
+
+	again, err := types.NewDateTime(text)
+	if err != nil {
+		t.Fatalf("NewDateTime(%q) rejected its own String() %q: %v",
+			input, text, err)
+	}
+
+	if dateTime != again {
+		t.Fatalf("round-trip mismatch: %v != %v", dateTime, again)
+	}
+}
