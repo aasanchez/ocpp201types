@@ -12,10 +12,10 @@ Charge Point Protocol (OCPP) 2.0.1** specification, Edition 4, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes, all
-> 54 datatypes and all 88 enumerations of Part 2, schema conformance tests,
-> fuzz tests and benchmarks, and no release yet. v1.0.0 will be the first
-> release.
+> **Status:** Stable - v1.0.0. The module has the primitive datatypes, all
+> 54 datatypes and all 88 enumerations of Part 2, checked against the
+> official JSON schemas of Part 3. [CHANGELOG.md](CHANGELOG.md) lists each
+> change.
 
 ## Overview
 
@@ -57,7 +57,7 @@ go get github.com/aasanchez/ocpp201types
 ## Versioning
 
 The exported API follows [Semantic Versioning](https://semver.org/). v1.0.0
-will be the first stable release. The module path has no major-version
+is the first stable release. The module path has no major-version
 suffix: it stays `github.com/aasanchez/ocpp201types`.
 
 ## Usage
