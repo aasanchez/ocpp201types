@@ -216,24 +216,15 @@ func (d DCChargingParametersType) String() string {
 }
 
 // optionalPercent checks an optional field of section 2.21 whose type is
-// "integer, 0 <= val <= 100". It returns nil when the field is absent
-// (value is nil) or holds a value from 0 to 100. Otherwise it returns a
-// [*ValidationError] that wraps [ErrInvalidValue].
+// "integer, 0 <= val <= 100" (see integerRange).
 func optionalPercent(field string, value *Integer) error {
-	if value == nil {
-		return nil
-	}
-
-	number := value.Value()
-	if number >= minPercent && number <= maxPercent {
-		return nil
-	}
-
-	return invalidValue(
+	return integerRange(
 		field,
 		percentType,
-		value.String(),
 		"0 <= val <= 100",
 		dcChargingParametersSection,
+		value,
+		minPercent,
+		maxPercent,
 	)
 }

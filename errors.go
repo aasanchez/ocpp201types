@@ -388,3 +388,40 @@ func maxItems(
 
 	return invalidValue(field, ocppType, itemCount(count), rule, section)
 }
+
+// integerRange checks an optional integer field whose spec gives it a
+// range, from low to high. It returns nil when the field is absent (value
+// is nil) or holds a value in the range. Otherwise it returns a
+// [*ValidationError] that wraps [ErrInvalidValue]. ocppType is the field
+// type as the spec writes it, for example "integer, 0 <= val <= 100".
+func integerRange(
+	field, ocppType, rule, section string,
+	value *Integer,
+	low, high int32,
+) error {
+	if value == nil {
+		return nil
+	}
+
+	number := value.Value()
+	if number >= low && number <= high {
+		return nil
+	}
+
+	return invalidValue(field, ocppType, value.String(), rule, section)
+}
+
+// itemRange checks that a required list field of a class has 1 to limit
+// items. It returns a [*ValidationError] that wraps [ErrEmptyValue] when
+// the list is empty, and the error of maxItems when it has more than limit
+// items.
+func itemRange(
+	field, ocppType, rule, section string,
+	count, limit int,
+) error {
+	if count == noLength {
+		return emptyValue(field, ocppType, rule, section)
+	}
+
+	return maxItems(field, ocppType, rule, section, count, limit)
+}

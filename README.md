@@ -14,7 +14,7 @@ name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
 > core, provisioning, device-model, security, transaction, metering and
-> charging-needs datatypes and every enumeration, and no release yet. The
+> smart-charging datatypes and every enumeration, and no release yet. The
 > plan adds the other datatypes in small pull requests; v1.0.0 is the first
 > release.
 
@@ -193,10 +193,16 @@ OCPP-J library checks them.
 | `ChargingLimitType` | 2.7 | `chargingLimitSource` required |
 | `ChargingNeedsType` | 2.8 | `requestedEnergyTransfer` required |
 | `ChargingProfileCriterionType` | 2.9 | `chargingProfilePurpose`, when set, in its enumeration; `stackLevel` >= 0; at most 4 `chargingLimitSource` items, each in its enumeration |
+| `ChargingProfileType` | 2.10 | `stackLevel` >= 0; `chargingProfilePurpose` and `chargingProfileKind` required; `recurrencyKind`, when set, in its enumeration; 1 to 3 `chargingSchedule` items, each valid, more than one only for `TxProfile` |
+| `ChargingSchedulePeriodType` | 2.11 | `limit` has at most one fraction digit; `phaseToUse` 1 to 3, and only with `numberPhases` 1 |
+| `ChargingScheduleType` | 2.12 | `chargingRateUnit` required; `minChargingRate` has at most one fraction digit; 1 to 1024 `chargingSchedulePeriod` items; nested `salesTariff` valid |
 | `ChargingStationType` | 2.13 | None |
 | `ClearChargingProfileType` | 2.14 | `chargingProfilePurpose`, when set, in its enumeration |
 | `ComponentType` | 2.16 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.17 | None |
+| `CompositeScheduleType` | 2.18 | `chargingRateUnit` required; at least one `chargingSchedulePeriod` item |
+| `ConsumptionCostType` | 2.19 | 1 to 3 `cost` items, each valid |
+| `CostType` | 2.20 | `costKind` required; `amountMultiplier` -3 to 3 |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `DCChargingParametersType` | 2.21 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
 | `EVSEType` | 2.23 | `id` > 0 |
@@ -209,7 +215,10 @@ OCPP-J library checks them.
 | `ModemType` | 2.33 | None |
 | `NetworkConnectionProfileType` | 2.35 | `ocppVersion`, `ocppTransport` and `ocppInterface` required; `ocppTransport` is not `SOAP` (3.61); nested `vpn` and `apn` valid |
 | `OCSPRequestDataType` | 2.36 | `hashAlgorithm` required |
+| `RelativeTimeIntervalType` | 2.37 | None |
 | `ReportDataType` | 2.38 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
+| `SalesTariffEntryType` | 2.39 | `ePriceLevel` >= 0; at most 3 `consumptionCost` items, each valid |
+| `SalesTariffType` | 2.40 | 1 to 1024 `salesTariffEntry` items |
 | `SampledValueType` | 2.41 | `context`, `measurand`, `phase` and `location`, when set, in their enumerations |
 | `SetVariableDataType` | 2.44 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.45 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
@@ -231,9 +240,12 @@ type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI` messages,
 the hexadecimal form of certificate hashes and serial numbers, and the
 Base64 form of signed meter values, and the units of measure (Wh, A, W).
-A rule that depends on a configuration variable is not checked either, for
-example the limit `ChargingProfileEntries.maxLimit` on the number of
-`chargingProfileId` items. Rules
+A rule that depends on a configuration or device model variable is not
+checked either, for example the limit `ChargingProfileEntries.maxLimit` on
+the number of `chargingProfileId` items, or
+`SmartChargingCtrlr.PeriodsPerSchedule`. Rules that only the functional
+requirements of Part 2 state, for example on the order of schedule periods,
+are not checked by this library. Rules
 that depend on a message field are left to the message library, for
 example "Required when UpdateType is Full" (`AuthorizationData`). Advice
 such as "should" and "strongly advised" is not checked.
