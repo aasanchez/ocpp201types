@@ -88,4 +88,5 @@ reports/
 .gocache
 testdata
 !tests/testdata/
+!/testdata/
 .claude/

@@ -105,6 +105,15 @@ links the pull request.
   steps set `pipefail`, so a failing test fails the job
   ([#1](https://github.com/aasanchez/ocpp201types/pull/1)).
 
+### Tests
+
+- Schema conformance tests check every enumeration and every class against
+  the 128 official JSON schemas of Part 3 (2020-03-31), copied into
+  `testdata/schemas/`: the enumeration values, the field names, the Go type
+  of each field, optional fields as pointers, and the cardinality and bounds
+  that each field godoc states
+  ([#14](https://github.com/aasanchez/ocpp201types/pull/14)).
+
 ### Documentation
 
 - AGENTS.md: when the spec is not conclusive, follow EVerest and cite it
