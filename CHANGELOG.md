@@ -19,6 +19,15 @@ links the pull request.
 
 ### Features
 
+- Firmware, diagnostics, display and monitoring datatypes of Part 2,
+  Datatypes: `ClearMonitoringResultType` (2.15), `EventDataType` (2.22),
+  `FirmwareType` (2.24), `LogParametersType` (2.29), `MessageInfoType`
+  (2.31, `id` 0 or more), `MonitoringDataType` (2.34, at least one
+  `variableMonitoring` item), `SetMonitoringDataType` (2.42),
+  `SetMonitoringResultType` (2.43, `id` only when `status` is `Accepted`)
+  and `VariableMonitoringType` (2.52). Each monitor checks `severity` 0 to
+  9. With this change the package holds all 54 datatypes of Part 2
+  ([#13](https://github.com/aasanchez/ocpp201types/pull/13)).
 - Charging profile, schedule and tariff datatypes of Part 2, Datatypes:
   `ChargingProfileType` (2.10, `stackLevel` 0 or more, 1 to 3
   `chargingSchedule` items, more than one only for `TxProfile`),
