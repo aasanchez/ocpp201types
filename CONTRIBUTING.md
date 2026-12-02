@@ -68,6 +68,13 @@ When changing validation or type definitions, include:
   enumeration field. Document the zero value in README.md and doc.go. Do
   not add a public method for it: the public API is the minimum the spec needs. No
   method may panic on a zero value.
+- Start the godoc of every field of a `<Class>Fields` struct with
+  "`GoName` is `specName`, type, cardinality.", for example "Limit is limit,
+  decimal, 1..1." or "Id is id, identifierString[0..36], 0..1.". Write a
+  bound of the spec in the type, for example "integer, 0 <= val <= 100".
+  The schema conformance tests (`schema_conformance_test.go`) read this
+  line and check it, and the Go type of the field, against the official
+  JSON schemas in `testdata/schemas/`.
 - Give every class an optional `CustomData` field of type `CustomDataType`.
   Part 2 leaves it out of the field tables, but the JSON schemas allow it on
   every type (Part 2, DataTransfer, section 1). Its accessor cites

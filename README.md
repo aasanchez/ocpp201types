@@ -13,9 +13,9 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, all
-> 54 datatypes and all 88 enumerations of Part 2, and no release yet. The
-> plan adds schema conformance tests, fuzz tests and benchmarks before
-> v1.0.0, the first release.
+> 54 datatypes and all 88 enumerations of Part 2, schema conformance tests,
+> and no release yet. The plan adds fuzz tests and benchmarks before v1.0.0,
+> the first release.
 
 ## Overview
 
@@ -401,6 +401,27 @@ suites need a build tag, so a plain `go test ./...` leaves them out:
 CI runs the race detector on every pull request and compiles the fuzz and
 benchmark suites. The Weekly workflow runs all of them.
 
+The unit tests include schema conformance tests
+(`schema_conformance_test.go`). They read the 128 official JSON schemas of
+OCPP 2.0.1 Part 3 (2020-03-31), copied unchanged into `testdata/schemas/`,
+and check that:
+
+- each definition says the same in every schema that holds it;
+- the schemas and the package have the same 88 enumerations, with the same
+  values;
+- the schemas and the package have the same 55 classes (`CustomDataType`
+  and the 54 datatypes), and each `<Class>Fields` struct has one field per
+  property, with the Go type that the property needs (string length,
+  integer, decimal, dateTime, boolean, enumeration, class or list), a
+  pointer when the property is optional, and a godoc that states the
+  cardinality (`minItems`, `maxItems`) and the bounds (`minimum`,
+  `maximum`) of the schema.
+
+The schemas do not tell a `string` from an `identifierString`; the test
+takes that from the godoc of the field. It does not check `default`, which
+tells a JSON reader what an absent field means: that belongs to the OCPP-J
+library.
+
 ### CI
 
 GitHub Actions runs these workflows. They are the same as in `ocpp16types`,
@@ -445,6 +466,7 @@ ocpp201types/
 ├── doc.go                # Package-level godoc
 ├── enum.go               # Shared Parse<Type> logic for enumerations
 ├── errors.go             # ValidationError and sentinel errors
+├── testdata/schemas/     # Official OCPP 2.0.1 JSON schemas (Part 3)
 ├── tests_fuzz/           # Fuzz tests (build tag: fuzz)
 ├── tests_benchmark/      # Benchmark tests
 ├── .github/workflows/    # CI configuration
