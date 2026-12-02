@@ -4,10 +4,8 @@
 // for them.
 //
 // The package is in development. It holds the primitive datatypes, the
-// errors, the core datatypes (identifiers, components, variables and
-// status), the provisioning, device-model, security, transaction, metering
-// and smart-charging datatypes and all 88 enumerations. The other
-// datatypes arrive in the next pull requests.
+// errors, all 54 datatypes and all 88 enumerations of Part 2. Schema
+// conformance tests, fuzz tests and benchmarks arrive before v1.0.0.
 //
 // # Scope
 //

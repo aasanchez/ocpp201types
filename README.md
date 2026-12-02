@@ -12,11 +12,10 @@ Charge Point Protocol (OCPP) 2.0.1** specification, Edition 4, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes, the
-> core, provisioning, device-model, security, transaction, metering and
-> smart-charging datatypes and every enumeration, and no release yet. The
-> plan adds the other datatypes in small pull requests; v1.0.0 is the first
-> release.
+> **Status:** in development. The module has the primitive datatypes, all
+> 54 datatypes and all 88 enumerations of Part 2, and no release yet. The
+> plan adds schema conformance tests, fuzz tests and benchmarks before
+> v1.0.0, the first release.
 
 ## Overview
 
@@ -198,6 +197,7 @@ OCPP-J library checks them.
 | `ChargingScheduleType` | 2.12 | `chargingRateUnit` required; `minChargingRate` has at most one fraction digit; 1 to 1024 `chargingSchedulePeriod` items; nested `salesTariff` valid |
 | `ChargingStationType` | 2.13 | None |
 | `ClearChargingProfileType` | 2.14 | `chargingProfilePurpose`, when set, in its enumeration |
+| `ClearMonitoringResultType` | 2.15 | `status` required |
 | `ComponentType` | 2.16 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.17 | None |
 | `CompositeScheduleType` | 2.18 | `chargingRateUnit` required; at least one `chargingSchedulePeriod` item |
@@ -205,14 +205,19 @@ OCPP-J library checks them.
 | `CostType` | 2.20 | `costKind` required; `amountMultiplier` -3 to 3 |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `DCChargingParametersType` | 2.21 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
+| `EventDataType` | 2.22 | `trigger` and `eventNotificationType` required |
 | `EVSEType` | 2.23 | `id` > 0 |
+| `FirmwareType` | 2.24 | None |
 | `GetVariableDataType` | 2.25 | `attributeType`, when set, in its enumeration |
 | `GetVariableResultType` | 2.26 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
 | `IdTokenInfoType` | 2.27 | `status` required; `chargingPriority` -9 to 9; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.28 | `type` required; `idToken` empty when `type` is `NoAuthorization` (3.43) |
+| `LogParametersType` | 2.29 | None |
 | `MessageContentType` | 2.30 | `format` required; `content` printable ASCII when `format` is `ASCII` (3.51) |
+| `MessageInfoType` | 2.31 | `id` >= 0; `priority` required; `state`, when set, in its enumeration; nested `message` valid |
 | `MeterValueType` | 2.32 | at least one `sampledValue` item, each valid |
 | `ModemType` | 2.33 | None |
+| `MonitoringDataType` | 2.34 | at least one `variableMonitoring` item, each valid |
 | `NetworkConnectionProfileType` | 2.35 | `ocppVersion`, `ocppTransport` and `ocppInterface` required; `ocppTransport` is not `SOAP` (3.61); nested `vpn` and `apn` valid |
 | `OCSPRequestDataType` | 2.36 | `hashAlgorithm` required |
 | `RelativeTimeIntervalType` | 2.37 | None |
@@ -220,6 +225,8 @@ OCPP-J library checks them.
 | `SalesTariffEntryType` | 2.39 | `ePriceLevel` >= 0; at most 3 `consumptionCost` items, each valid |
 | `SalesTariffType` | 2.40 | 1 to 1024 `salesTariffEntry` items |
 | `SampledValueType` | 2.41 | `context`, `measurand`, `phase` and `location`, when set, in their enumerations |
+| `SetMonitoringDataType` | 2.42 | `type` required; `severity` 0 to 9 |
+| `SetMonitoringResultType` | 2.43 | `status` and `type` required; `severity` 0 to 9; `id` only when `status` is `Accepted` |
 | `SetVariableDataType` | 2.44 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.45 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
 | `SignedMeterValueType` | 2.46 | None |
@@ -228,6 +235,7 @@ OCPP-J library checks them.
 | `UnitOfMeasureType` | 2.49, errata 2.17 | None |
 | `VariableAttributeType` | 2.50 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.51 | `dataType` required; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
+| `VariableMonitoringType` | 2.52 | `type` required; `severity` 0 to 9 |
 | `VariableType` | 2.53 | None |
 | `VPNType` | 2.54 | `type` required |
 
@@ -238,8 +246,9 @@ least one item.
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI` messages,
-the hexadecimal form of certificate hashes and serial numbers, and the
-Base64 form of signed meter values, and the units of measure (Wh, A, W).
+the hexadecimal form of certificate hashes and serial numbers, the
+Base64 form of signed meter values and firmware signatures, the PEM form of
+certificates, the URI form of locations, and the units of measure (Wh, A, W).
 A rule that depends on a configuration or device model variable is not
 checked either, for example the limit `ChargingProfileEntries.maxLimit` on
 the number of `chargingProfileId` items, or
