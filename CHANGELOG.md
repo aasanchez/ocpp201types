@@ -19,6 +19,17 @@ links the pull request.
 
 ### Features
 
+- Charging profile, schedule and tariff datatypes of Part 2, Datatypes:
+  `ChargingProfileType` (2.10, `stackLevel` 0 or more, 1 to 3
+  `chargingSchedule` items, more than one only for `TxProfile`),
+  `ChargingSchedulePeriodType` (2.11, `limit` with at most one fraction
+  digit, `phaseToUse` 1 to 3 and only with `numberPhases` 1),
+  `ChargingScheduleType` (2.12, 1 to 1024 periods), `CompositeScheduleType`
+  (2.18), `ConsumptionCostType` (2.19, 1 to 3 `cost` items), `CostType`
+  (2.20, `amountMultiplier` -3 to 3), `RelativeTimeIntervalType` (2.37),
+  `SalesTariffEntryType` (2.39, `ePriceLevel` 0 or more) and
+  `SalesTariffType` (2.40, 1 to 1024 entries)
+  ([#12](https://github.com/aasanchez/ocpp201types/pull/12)).
 - Charging-needs and smart-charging datatypes of Part 2, Datatypes:
   `ACChargingParametersType` (2.1), `ChargingLimitType` (2.7),
   `ChargingNeedsType` (2.8), `ChargingProfileCriterionType` (2.9,

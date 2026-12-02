@@ -212,19 +212,16 @@ func (c ChargingProfileCriterionType) String() string {
 	return text.String()
 }
 
-// criterionStackLevel checks stackLevel of section 2.9. It returns nil when
-// the field is absent (value is nil) or holds 0 or more. Otherwise it
-// returns a [*ValidationError] that wraps [ErrInvalidValue].
+// criterionStackLevel checks stackLevel of section 2.9: when set, it is 0
+// or more (see integerRange).
 func criterionStackLevel(value *Integer) error {
-	if value == nil || value.Value() >= minStackLevel {
-		return nil
-	}
-
-	return invalidValue(
+	return integerRange(
 		stackLevelField,
 		integerType,
-		value.String(),
 		stackLevelRule,
 		chargingProfileCriterionSection,
+		value,
+		minStackLevel,
+		integerMax,
 	)
 }

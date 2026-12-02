@@ -36,7 +36,7 @@ linters:
       # is a test input on purpose: the constructors must reject it. Its
       # fields are unexported, so it cannot list them.
       allow-empty-patterns:
-        - '^github\.com/aasanchez/ocpp201types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|AdditionalInfoType|APNType|CertificateHashDataType|ComponentType|CustomDataType|EVSEType|IdTokenInfoType|IdTokenType|MessageContentType|ModemType|SampledValueType|StatusInfoType|VariableAttributeType|VariableCharacteristicsType|VariableType|ValidationError|VPNType)$'
+        - '^github\.com/aasanchez/ocpp201types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|AdditionalInfoType|APNType|CertificateHashDataType|ChargingSchedulePeriodType|ChargingScheduleType|ConsumptionCostType|CostType|RelativeTimeIntervalType|SalesTariffEntryType|SalesTariffType|ComponentType|CustomDataType|EVSEType|IdTokenInfoType|IdTokenType|MessageContentType|ModemType|SampledValueType|StatusInfoType|VariableAttributeType|VariableCharacteristicsType|VariableType|ValidationError|VPNType)$'
     wsl_v5:
       allow-first-in-block: true
       allow-whole-block: false
