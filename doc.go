@@ -19,9 +19,9 @@
 //
 // Part 2, Generic, section 2.1.4 (Table 1) defines the primitive datatypes.
 // The package has one type for each primitive and each length that the
-// datatypes use:
+// datatypes and the messages of Part 2 use:
 //
-//   - string[0..n]: [String8] to [String5500], one type per length, for
+//   - string[0..n]: [String8] to [String10000], one type per length, for
 //     example [String20] for string[0..20]. Valid UTF-8, at most n
 //     characters. A string is case-sensitive.
 //   - identifierString[0..n]: [IdentifierString6] to

@@ -13,20 +13,23 @@ import (
 // The maximum lengths of the string types (Part 2, Generic, section 2.1.4,
 // Table 1: string[0..n]).
 const (
-	string8Length    = 8
-	string16Length   = 16
-	string20Length   = 20
-	string25Length   = 25
-	string32Length   = 32
-	string50Length   = 50
-	string128Length  = 128
-	string255Length  = 255
-	string500Length  = 500
-	string512Length  = 512
-	string800Length  = 800
-	string1000Length = 1000
-	string2500Length = 2500
-	string5500Length = 5500
+	string8Length     = 8
+	string16Length    = 16
+	string20Length    = 20
+	string25Length    = 25
+	string32Length    = 32
+	string50Length    = 50
+	string64Length    = 64
+	string128Length   = 128
+	string255Length   = 255
+	string500Length   = 500
+	string512Length   = 512
+	string800Length   = 800
+	string1000Length  = 1000
+	string2500Length  = 2500
+	string5500Length  = 5500
+	string5600Length  = 5600
+	string10000Length = 10000
 )
 
 // The seeds that every string fuzz test starts from, with a string of the
@@ -71,6 +74,10 @@ func FuzzString50(f *testing.F) {
 	fuzzString(f, string50Length, types.NewString50)
 }
 
+func FuzzString64(f *testing.F) {
+	fuzzString(f, string64Length, types.NewString64)
+}
+
 func FuzzString128(f *testing.F) {
 	fuzzString(f, string128Length, types.NewString128)
 }
@@ -101,6 +108,14 @@ func FuzzString2500(f *testing.F) {
 
 func FuzzString5500(f *testing.F) {
 	fuzzString(f, string5500Length, types.NewString5500)
+}
+
+func FuzzString5600(f *testing.F) {
+	fuzzString(f, string5600Length, types.NewString5600)
+}
+
+func FuzzString10000(f *testing.F) {
+	fuzzString(f, string10000Length, types.NewString10000)
 }
 
 // fuzzString fuzzes the constructor build of a string type whose maximum

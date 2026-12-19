@@ -14,6 +14,7 @@ import (
 const (
 	identifierString6Length   = 6
 	identifierString20Length  = 20
+	identifierString32Length  = 32
 	identifierString36Length  = 36
 	identifierString40Length  = 40
 	identifierString50Length  = 50
@@ -41,6 +42,12 @@ func FuzzIdentifierString6(f *testing.F) {
 func FuzzIdentifierString20(f *testing.F) {
 	fuzzIdentifierString(
 		f, identifierString20Length, types.NewIdentifierString20,
+	)
+}
+
+func FuzzIdentifierString32(f *testing.F) {
+	fuzzIdentifierString(
+		f, identifierString32Length, types.NewIdentifierString32,
 	)
 }
 

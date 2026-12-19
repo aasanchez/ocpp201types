@@ -17,6 +17,17 @@ links the pull request.
 
 ## [Unreleased]
 
+### Features
+
+- `String64`, `String5600`, `String10000` and `IdentifierString32`: the
+  primitive lengths that the messages of Part 2, chapter 1 use and no
+  datatype uses (Part 2, Generic, section 2.1.4). The messages library
+  needs them for CustomerInformationRequest.customerIdentifier,
+  Get15118EVCertificateRequest/Response.exiRequest/exiResponse,
+  CertificateSignedRequest.certificateChain and the checksum of
+  PublishFirmwareRequest and UnpublishFirmwareRequest
+  ([#18](https://github.com/aasanchez/ocpp201types/pull/18)).
+
 ## [1.0.0] - 2026-12-02
 
 The first stable release. It holds the primitive datatypes, all 54
