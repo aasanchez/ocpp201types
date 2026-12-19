@@ -17,6 +17,11 @@ links the pull request.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
+Adds the four primitive string lengths that the messages of Part 2,
+chapter 1 use, for ocpp201messages. No other change.
+
 ### Features
 
 - `String64`, `String5600`, `String10000` and `IdentifierString32`: the
@@ -149,5 +154,6 @@ check every constructor that reads text or a number.
   changelog and the package overview in doc.go
   ([#4](https://github.com/aasanchez/ocpp201types/pull/4)).
 
-[Unreleased]: https://github.com/aasanchez/ocpp201types/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/aasanchez/ocpp201types/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/aasanchez/ocpp201types/releases/tag/v1.1.0
 [1.0.0]: https://github.com/aasanchez/ocpp201types/releases/tag/v1.0.0
