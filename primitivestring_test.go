@@ -92,6 +92,7 @@ func stringCases() []stringCase {
 		caseOf("string[0..25]", string25Max, NewString25),
 		caseOf("string[0..32]", string32Max, NewString32),
 		caseOf("string[0..50]", string50Max, NewString50),
+		caseOf("string[0..64]", string64Max, NewString64),
 		caseOf("string[0..128]", string128Max, NewString128),
 		caseOf("string[0..255]", string255Max, NewString255),
 		caseOf("string[0..500]", string500Max, NewString500),
@@ -100,6 +101,8 @@ func stringCases() []stringCase {
 		caseOf("string[0..1000]", string1000Max, NewString1000),
 		caseOf("string[0..2500]", string2500Max, NewString2500),
 		caseOf("string[0..5500]", string5500Max, NewString5500),
+		caseOf("string[0..5600]", string5600Max, NewString5600),
+		caseOf("string[0..10000]", string10000Max, NewString10000),
 	}
 }
 
@@ -115,6 +118,11 @@ func identifierCases() []identifierCase {
 			"identifierString[0..20]",
 			identifierString20Max,
 			NewIdentifierString20,
+		),
+		identifierCaseOf(
+			"identifierString[0..32]",
+			identifierString32Max,
+			NewIdentifierString32,
 		),
 		identifierCaseOf(
 			"identifierString[0..36]",

@@ -166,13 +166,13 @@ The design is the one of `ocpp16types` v1.0.1:
 
 | Spec type | Go type | Rules checked |
 |---|---|---|
-| `string[0..n]` | `String8`, `String16`, `String20`, `String25`, `String32`, `String50`, `String128`, `String255`, `String500`, `String512`, `String800`, `String1000`, `String2500`, `String5500` | Valid UTF-8; at most n characters |
-| `identifierString[0..n]` | `IdentifierString6`, `IdentifierString20`, `IdentifierString36`, `IdentifierString40`, `IdentifierString50`, `IdentifierString128` | Only `a-z`, `A-Z`, `0-9`, `*-_=:+\|@.`; at most n characters; case-insensitive `Equal` |
+| `string[0..n]` | `String8`, `String16`, `String20`, `String25`, `String32`, `String50`, `String64`, `String128`, `String255`, `String500`, `String512`, `String800`, `String1000`, `String2500`, `String5500`, `String5600`, `String10000` | Valid UTF-8; at most n characters |
+| `identifierString[0..n]` | `IdentifierString6`, `IdentifierString20`, `IdentifierString32`, `IdentifierString36`, `IdentifierString40`, `IdentifierString50`, `IdentifierString128` | Only `a-z`, `A-Z`, `0-9`, `*-_=:+\|@.`; at most n characters; case-insensitive `Equal` |
 | `integer` | `Integer` | 32 bit (31 bit resolution, 1 sign bit) |
 | `decimal` | `Decimal` | Decimal notation; exact value |
 | `dateTime` | `DateTime` | RFC 3339; at most 3 decimal places (Generic, section 3.1) |
 
-The lengths are the ones that the datatypes of Part 2 use. `passwordString`,
+The lengths are the ones that the datatypes and the messages of Part 2 use. `passwordString`,
 `AnyType` and `boolean` get no type: no datatype uses them. The rule of
 `decimal` on six decimal places applies only to messages sent to the
 Charging Station, so the message library checks it. The text rules of
