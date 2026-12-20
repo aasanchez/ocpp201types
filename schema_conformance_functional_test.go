@@ -1,3 +1,5 @@
+//go:build !unit && !integration
+
 package ocpp201types
 
 import (
@@ -401,15 +403,52 @@ func schemaEnums(definitions map[string]*schemaNode) map[string][]string {
 }
 
 // sourceEnumValues returns the sorted values of each enumeration of the
-// package, by name.
-func sourceEnumValues() map[string][]string {
+// package, by name: the string constants that the package source declares
+// with each enumeration type.
+func sourceEnumValues(t *testing.T) map[string][]string {
+	t.Helper()
+
 	values := map[string][]string{}
 
-	for _, enum := range enumCases() {
-		values[enum.ocppType] = slices.Sorted(slices.Values(enum.values))
+	for _, valueSpec := range constSpecs(parsePackageFiles(t)) {
+		typeName, ok := valueSpec.Type.(*ast.Ident)
+		if !ok || !isEnumerationValue(valueSpec) {
+			continue
+		}
+
+		value := constantText(t, valueSpec.Values[astFirst])
+		for range valueSpec.Names {
+			values[typeName.Name] = append(values[typeName.Name], value)
+		}
+	}
+
+	for name := range values {
+		slices.Sort(values[name])
 	}
 
 	return values
+}
+
+// constantText returns the text of the string literal expr, optionally in
+// parentheses.
+func constantText(t *testing.T, expr ast.Expr) string {
+	t.Helper()
+
+	if paren, ok := expr.(*ast.ParenExpr); ok {
+		expr = paren.X
+	}
+
+	lit, ok := expr.(*ast.BasicLit)
+	if !ok {
+		t.Fatalf("%T is not a string literal", expr)
+	}
+
+	text, err := strconv.Unquote(lit.Value)
+	if err != nil {
+		t.Fatalf("strconv.Unquote(%s): %v", lit.Value, err)
+	}
+
+	return text
 }
 
 // TestSchemas_Enumerations checks that the schemas and the package have
@@ -431,7 +470,7 @@ func TestSchemas_Enumerations(t *testing.T) {
 		t.Errorf("enumeration types = %q, want %q", got, names)
 	}
 
-	values := sourceEnumValues()
+	values := sourceEnumValues(t)
 
 	for _, name := range names {
 		if !slices.Equal(values[name], enums[name]) {
