@@ -1,10 +1,10 @@
 # ocpp201types
 
-[![CI](https://github.com/aasanchez/ocpp201types/actions/workflows/ci.yml/badge.svg)](https://github.com/aasanchez/ocpp201types/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/aasanchez/ocpp201types.svg)](https://pkg.go.dev/github.com/aasanchez/ocpp201types)
-[![Go Report Card](https://goreportcard.com/badge/github.com/aasanchez/ocpp201types)](https://goreportcard.com/report/github.com/aasanchez/ocpp201types)
-[![codecov](https://codecov.io/gh/aasanchez/ocpp201types/branch/main/graph/badge.svg)](https://codecov.io/gh/aasanchez/ocpp201types)
-[![Go version](https://img.shields.io/github/go-mod/go-version/aasanchez/ocpp201types?logo=go)](#requirements)
+[![CI](https://github.com/evcorehq/ocpp201types/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocpp201types/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocpp201types.svg)](https://pkg.go.dev/github.com/evcorehq/ocpp201types)
+[![Go Report Card](https://goreportcard.com/badge/github.com/evcorehq/ocpp201types)](https://goreportcard.com/report/github.com/evcorehq/ocpp201types)
+[![codecov](https://codecov.io/gh/evcorehq/ocpp201types/branch/main/graph/badge.svg)](https://codecov.io/gh/evcorehq/ocpp201types)
+[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocpp201types?logo=go)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Strictly validated Go types for the datatypes and enumerations of the **Open
@@ -30,10 +30,10 @@ only to the library of the part that states it:
 
 | Library | Part of the spec |
 |---|---|
-| [`ocpp201types`](https://github.com/aasanchez/ocpp201types) | OCPP 2.0.1 Part 2: datatypes, enumerations and primitive datatypes |
+| [`ocpp201types`](https://github.com/evcorehq/ocpp201types) | OCPP 2.0.1 Part 2: datatypes, enumerations and primitive datatypes |
 | OCPP 2.0.1 message library (not yet started) | OCPP 2.0.1 Part 2: messages and the rules of their fields |
 | OCPP-J 2.0.1 library (not yet started) | OCPP 2.0.1 Part 4: JSON encoding, schemas and `CALLERROR` |
-| [`ocpp16types`](https://github.com/aasanchez/ocpp16types), [`ocpp16messages`](https://github.com/aasanchez/ocpp16messages), [`ocpp16j`](https://github.com/aasanchez/ocpp16j) | OCPP 1.6 |
+| [`ocpp16types`](https://github.com/evcorehq/ocpp16types), [`ocpp16messages`](https://github.com/evcorehq/ocpp16messages), [`ocpp16j`](https://github.com/evcorehq/ocpp16j) | OCPP 1.6 |
 
 The spec source is the repository
 [`aasanchez/ocpp.md`](https://github.com/aasanchez/ocpp.md): `OCPP201.md`
@@ -51,21 +51,24 @@ library.
 ## Installation
 
 ```bash
-go get github.com/aasanchez/ocpp201types
+go get github.com/evcorehq/ocpp201types
 ```
+
+Up to v1.1.0, the module path was `github.com/aasanchez/ocpp201types`. From
+v1.2.0 it is `github.com/evcorehq/ocpp201types`; the API is the same.
 
 ## Versioning
 
 The exported API follows [Semantic Versioning](https://semver.org/). v1.0.0
 is the first stable release. The module path has no major-version
-suffix: it stays `github.com/aasanchez/ocpp201types`.
+suffix: it stays `github.com/evcorehq/ocpp201types`.
 
 ## Usage
 
 The examples import the package with the `types` alias:
 
 ```go
-import types "github.com/aasanchez/ocpp201types"
+import types "github.com/evcorehq/ocpp201types"
 ```
 
 ### Primitive datatypes
@@ -502,14 +505,14 @@ For local development, `.vscode/settings.json` configures `gopls` to include
 ## Documentation
 
 The godoc is the main documentation. Read it on
-[pkg.go.dev](https://pkg.go.dev/github.com/aasanchez/ocpp201types), or run a
+[pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocpp201types), or run a
 local pkgsite server with `make pkgsite` and open
-`http://localhost:8080/github.com/aasanchez/ocpp201types`.
+`http://localhost:8080/github.com/evcorehq/ocpp201types`.
 
 ## Security
 
 Report a vulnerability in private, with [GitHub private vulnerability
-reporting](https://github.com/aasanchez/ocpp201types/security). Do not open a
+reporting](https://github.com/evcorehq/ocpp201types/security). Do not open a
 public issue for it.
 
 The package checks every value when it is built, and its values are

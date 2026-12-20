@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // ExampleNewComponentType names the connector component of EVSE 1.

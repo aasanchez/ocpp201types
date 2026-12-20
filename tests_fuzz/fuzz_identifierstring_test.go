@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // The maximum lengths of the identifierString types (Part 2, Generic,

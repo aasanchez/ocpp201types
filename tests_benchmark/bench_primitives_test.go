@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Benchmarks are opt-in; run with `make test-bench`.

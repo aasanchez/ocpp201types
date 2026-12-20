@@ -5,7 +5,7 @@ package benchmark
 import (
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Benchmarks of the class constructors and accessors. Each one builds its

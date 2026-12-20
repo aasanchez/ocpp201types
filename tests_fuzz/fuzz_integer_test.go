@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 const (

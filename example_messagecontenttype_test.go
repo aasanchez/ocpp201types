@@ -3,7 +3,7 @@ package ocpp201types_test
 import (
 	"fmt"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // ExampleNewMessageContentType_ascii shows the rule of the format ASCII
