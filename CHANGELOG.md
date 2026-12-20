@@ -17,6 +17,13 @@ links the pull request.
 
 ## [Unreleased]
 
+### Build System and CI
+
+- The Release workflow checks the tag signature against the GPG keys of
+  the `aasanchez` account. It read the keys of the repository owner, the
+  `evcorehq` organization, which has none, so the v1.2.0 run failed
+  ([#25](https://github.com/evcorehq/ocpp201types/pull/25)).
+
 ## [1.2.0] - 2026-12-20
 
 This release moves the module to the `evcorehq` GitHub organization. The API
