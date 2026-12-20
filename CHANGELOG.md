@@ -34,6 +34,7 @@ links the pull request.
   `test-unit`, `test-functional`, `test-coverage-html`, `lint-levels`.
   `make test-all` is gone; `scripts/release.sh` runs `make check test`.
   No API change.
+  ([#24](https://github.com/evcorehq/ocpp201types/pull/24))
 
 ## [1.2.0] - 2026-12-20
 
