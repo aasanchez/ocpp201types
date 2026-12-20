@@ -5,7 +5,7 @@ package testsfuzz
 import (
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // The class fuzzers build each field with its own constructor, as a

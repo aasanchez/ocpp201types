@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // dateTimeShape is the RFC 3339 date-time shape that NewDateTime accepts,

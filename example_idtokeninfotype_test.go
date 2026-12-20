@@ -3,7 +3,7 @@ package ocpp201types_test
 import (
 	"fmt"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // ExampleNewIdTokenInfoType builds the status of an accepted token with a

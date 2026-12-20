@@ -37,7 +37,7 @@ When changing validation or type definitions, include:
 - Add public API tests in `tests/` subdirectory using `package ocpp201types_test`.
 - Add examples only when they improve discoverability.
 - An example imports the package as `types`, as the README does:
-  `types "github.com/aasanchez/ocpp201types"`. It builds every value inline,
+  `types "github.com/evcorehq/ocpp201types"`. It builds every value inline,
   with no helper or constant of its file, so pkg.go.dev shows all of its
   code.
 - Follow the constructor + validation pattern (`New*`).
@@ -242,7 +242,7 @@ The "API diff" job of CI compares the exported API of every pull request with
 its base commit. An incompatible change fails the job, unless a commit of the
 pull request declares it breaking, in the Conventional Commits form
 (`type!:` in the subject or a `BREAKING CHANGE:` footer). The module path has
-no major-version suffix: it stays `github.com/aasanchez/ocpp201types`, also
+no major-version suffix: it stays `github.com/evcorehq/ocpp201types`, also
 after a breaking change. Run it locally before you open a pull request:
 
 - `make api-diff` compares your working tree with `origin/main`

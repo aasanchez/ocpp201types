@@ -1,3 +1,3 @@
-module github.com/aasanchez/ocpp201types
+module github.com/evcorehq/ocpp201types
 
 go 1.26

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // ExampleNewDateTime_fromTime builds a DateTime from a time.Time, such as

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // FuzzParseEnum checks that every Parse<Type> function of the 88

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // ExampleNewCustomDataType holds vendor-specific data. The package keeps
