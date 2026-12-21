@@ -23,6 +23,18 @@ links the pull request.
   the `aasanchez` account. It read the keys of the repository owner, the
   `evcorehq` organization, which has none, so the v1.2.0 run failed
   ([#25](https://github.com/evcorehq/ocpp201types/pull/25)).
+- Adopt the testing policy in [docs/testing.md](docs/testing.md): each test
+  file has one level (unit or functional) set by its name and build
+  constraint. Fuzz targets and benchmarks move from `tests_fuzz/` and
+  `tests_benchmark/` to beside the code, without build tags, so plain
+  `go test ./...` runs every fuzz seed. The schema conformance tests become
+  functional tests and read the enumeration values from the package source.
+  CI runs every level under `-race`, holds each package to 90% coverage and
+  checks the level of each test file. New `make` targets: `check`,
+  `test-unit`, `test-functional`, `test-coverage-html`, `lint-levels`.
+  `make test-all` is gone; `scripts/release.sh` runs `make check test`.
+  No API change.
+  ([#24](https://github.com/evcorehq/ocpp201types/pull/24))
 
 ## [1.2.0] - 2026-12-20
 

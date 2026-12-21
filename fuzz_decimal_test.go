@@ -1,6 +1,6 @@
-//go:build fuzz
+//go:build !functional && !integration
 
-package testsfuzz
+package ocpp201types_test
 
 import (
 	"regexp"

@@ -1,6 +1,6 @@
-//go:build bench
+//go:build !functional && !integration
 
-package benchmark
+package ocpp201types_test
 
 import (
 	"strings"
@@ -9,20 +9,18 @@ import (
 	types "github.com/evcorehq/ocpp201types"
 )
 
-// Benchmarks are opt-in; run with `make test-bench`.
+// Benchmarks run only with `make test-bench`. The maximum lengths of
+// String2500 and IdentifierString128 come from fuzz_string_test.go and
+// fuzz_identifierstring_test.go.
 
 const (
-	// string2500Length and identifierString128Length are the maximum
-	// lengths of String2500 and IdentifierString128.
-	string2500Length          = 2500
-	identifierString128Length = 128
-	integerSample             = 12345
-	identifierSample          = "RFID-ABC1234567890"
-	identifierSampleLower     = "rfid-abc1234567890"
-	stringSample              = "Charging Station ñ €"
-	decimalSample             = "-1234.567"
-	sampleTimestamp           = "2025-01-02T15:00:00.123Z"
-	sampleOffsetTimestamp     = "2025-01-02T17:00:00+02:00"
+	integerSample         = 12345
+	identifierSample      = "RFID-ABC1234567890"
+	identifierSampleLower = "rfid-abc1234567890"
+	stringSample          = "Charging Station ñ €"
+	decimalSample         = "-1234.567"
+	sampleTimestamp       = "2025-01-02T15:00:00.123Z"
+	sampleOffsetTimestamp = "2025-01-02T17:00:00+02:00"
 )
 
 func BenchmarkNewString50(b *testing.B) {

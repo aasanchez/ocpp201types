@@ -1,6 +1,6 @@
-//go:build bench
+//go:build !functional && !integration
 
-package benchmark
+package ocpp201types_test
 
 import (
 	"testing"
