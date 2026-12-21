@@ -19,6 +19,9 @@ links the pull request.
 
 ### Build System and CI
 
+- Add bats tests of the release scripts (`scripts/*.bats`, from the shared
+  template), the `make test-scripts` target and the CI job "Script tests",
+  which the required checks now include.
 - The Release workflow checks the tag signature against the GPG keys of
   the `aasanchez` account. It read the keys of the repository owner, the
   `evcorehq` organization, which has none, so the v1.2.0 run failed
